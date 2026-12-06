@@ -14,9 +14,9 @@
   </div>
   <div class="container container--wide hero__layout">
     <div class="hero__inner">
-      <span class="eyebrow">{{ 'Bethlehem · Palestine · Since 1998'|t }}</span>
-      <h1>{{ 'Al-Baron'|t }}</h1>
-      <p class="hero__subtitle">{{ 'The Enduring Beauty of'|t }} {{ 'Palestinian Stone'|t }}</p>
+      <span class="eyebrow">{{ 'Bethlehem · Palestine'|t }}</span>
+      <h1>{{ 'From Our Roots to the World'|t }}</h1>
+      <p class="hero__subtitle">{{ 'We carry the authenticity of the land and present it with the quality it deserves.'|t }}</p>
       <a class="hero__collection" href="{{ path('albaron_core.products') }}">{{ 'Explore the Collection'|t }} <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
@@ -81,7 +81,7 @@
         {% endfor %}
       </div>
     </div>
-    <a class="home-feature-image" href="{{ path('albaron_core.gallery') }}" aria-label="{{ 'Gallery'|t }}" data-reveal>
+    <a class="home-feature-image" href="{{ path('albaron_core.products') }}" aria-label="{{ 'Products'|t }}" data-reveal>
       <img src="{{ file_url(directory ~ '/contact-bg.webp') }}" alt="" width="1480" height="840" loading="lazy">
     </a>
   </div>
@@ -91,24 +91,106 @@
 <section class="section home-company">
   <div class="container container--wide">
     <div class="split">
-      <a class="home-feature-image" href="{{ path('albaron_core.capabilities') }}" aria-label="{{ 'Capabilities'|t }}" data-reveal>
-        <img src="{{ file_url(directory ~ '/capabilities-bg.webp') }}" alt="" width="1490" height="796" loading="lazy">
-      </a>
+      <div class="home-feature-image" data-reveal>
+        <img src="{{ file_url(directory ~ '/company-bg.webp') }}" alt="" width="1486" height="760" loading="lazy">
+      </div>
       <div data-reveal>
         <span class="eyebrow">{{ 'Who We Are'|t }}</span>
-        <h2>{{ 'Built for Export Confidence'|t }}</h2>
-        <p class="lead">{{ 'From the historic quarries around Bethlehem, Al-Baron transforms raw Palestinian limestone and marble into precision-finished materials trusted on facades, floors and landmark interiors across the globe.'|t }}</p>
-        <p>{{ 'Every block is selected for character and consistency, then cut, finished and packed to exacting export standards — so what you specify is exactly what arrives on site.'|t }}</p>
-        <a href="{{ path('albaron_core.about') }}" class="btn btn--ghost">{{ 'Our Story'|t }}</a>
+        <h2>{{ 'From the Quarries of Palestine to the World'|t }}</h2>
+        <p class="lead">{{ 'Al-Baron for Stone & Marble is a Palestinian company specialised in quarrying, manufacturing, supplying and exporting Palestinian stone, built on deep experience and specialised know-how in the stone industry.'|t }}</p>
+        <p>{{ 'The company owns its own quarries, from which it extracts the finest raw stone, running a fully integrated chain that begins with extraction, moves through manufacturing and finishing with the latest technology, and reaches supply and export to local and international markets around the world.'|t }}</p>
+        <p>{{ 'At Al-Baron we combine the authenticity of Palestinian stone with experience, precision manufacturing and modern technology to deliver high-standard stone products that meet the needs of projects and clients across diverse markets.'|t }}</p>
+        <p class="home-tagline">{{ 'From the quarries of Palestine to the world, we craft from stone a legacy of global quality.'|t }}</p>
       </div>
     </div>
-    <div class="stats home-stats">
-      {% for stat in stats %}
-        <div class="stat">
-          <div class="stat__num">{{ stat.num }}</div>
-          <div class="stat__label">{{ stat.label }}</div>
-        </div>
-      {% endfor %}
+  </div>
+</section>
+
+{# What sets us apart / services / finishes / values #}
+<section class="section section--panel home-distinct">
+  <div class="container container--wide">
+    <div class="section-head section-head--center" data-reveal>
+      <span class="eyebrow">{{ 'What Sets Us Apart'|t }}</span>
+      <h2>{{ 'Integrated from quarry to global markets'|t }}</h2>
+      <p class="lead">{{ 'Integration that begins at the quarry and ends in global markets. We guarantee the quality of the raw material and every manufacturing stage, and offer diverse solutions that combine the authenticity of Palestinian stone, precision manufacturing, a variety of finishes, and commitment to our clients’ needs.'|t }}</p>
+    </div>
+    <div class="grid grid--3">
+      <div class="feature-card" data-reveal>
+        <h3>{{ 'Our Services'|t }}</h3>
+        <p>{{ 'Extraction and supply of raw stone, stone cutting and manufacturing, custom finishes and sizes on request, order preparation and packing, and supply and export to local and international markets.'|t }}</p>
+      </div>
+      <div class="feature-card" data-reveal data-reveal-delay="1">
+        <h3>{{ 'Our Products & Finishes'|t }}</h3>
+        <p>{{ 'We offer Palestinian stone in a wide range of finishes, including: Brushed, Bush-hammered, Pecked, Polished, Honed, Tabzeh and Matabba, with the ability to produce the sizes and specifications required for different projects.'|t }}</p>
+      </div>
+      <div class="feature-card" data-reveal data-reveal-delay="2">
+        <h3>{{ 'Our Values'|t }}</h3>
+        <p class="home-values">{{ 'Quality · Experience · Innovation · Commitment · Sustainability · Partnership'|t }}</p>
+      </div>
+    </div>
+    <p class="home-source" data-reveal>{{ 'Stone sourced from Beit Fajjar — the quarries and factory are owned by Al-Baron.'|t }}</p>
+  </div>
+</section>
+
+{# Capabilities — folded in #}
+<section class="section home-capabilities">
+  <div class="container container--wide">
+    <div class="section-head section-head--center" data-reveal>
+      <span class="eyebrow">{{ 'Our Capabilities'|t }}</span>
+      <h2>{{ 'Quality we control, from the source to the world'|t }}</h2>
+    </div>
+
+    <div class="cap-feature split" data-reveal>
+      <div class="cap-feature__img" data-reveal>
+        <img src="{{ file_url(directory ~ '/capabilities-bg.webp') }}" alt="" width="1490" height="796" loading="lazy">
+      </div>
+      <div data-reveal data-reveal-delay="1">
+        <span class="eyebrow">{{ 'From the Quarry to the World'|t }}</span>
+        <p>{{ 'At Al-Baron we control every step to guarantee product quality from the source until it reaches the client. Our journey begins with selecting and extracting the finest stone from our own quarries, then moves to cutting, manufacturing and finishing with the latest technology, according to the required specifications and sizes. Each product then undergoes careful inspection to ensure quality, before it is prepared and packed with care to reach our clients in the best condition, whether in local or global markets.'|t }}</p>
+        <p class="home-tagline">{{ 'Quality we control from the source, and trust that reaches the world.'|t }}</p>
+      </div>
+    </div>
+
+    <div class="cap-feature split split--reverse" data-reveal>
+      <div class="cap-feature__img" data-reveal>
+        <img src="{{ file_url(directory ~ '/products-bg.webp') }}" alt="" width="1506" height="726" loading="lazy">
+      </div>
+      <div data-reveal data-reveal-delay="1">
+        <span class="eyebrow">{{ 'Solutions Tailored to Your Needs'|t }}</span>
+        <p>{{ 'At Al-Baron we employ the latest stone cutting, manufacturing and finishing technologies and equipment to turn our clients’ needs into precise, distinctive products. We provide custom sizes, finishes and details on request, giving engineers, designers and clients greater flexibility to carry out different projects, while preparing products to meet supply requirements and global markets.'|t }}</p>
+        <p class="home-tagline">{{ 'From concept to finished product… we shape stone the way your project demands.'|t }}</p>
+      </div>
+    </div>
+
+    <div class="cap-feature split" data-reveal>
+      <div class="cap-feature__img" data-reveal>
+        <img src="{{ file_url(directory ~ '/projects-bg.webp') }}" alt="" width="1494" height="790" loading="lazy">
+      </div>
+      <div data-reveal data-reveal-delay="1">
+        <span class="eyebrow">{{ 'Capacity that Matches Your Ambition'|t }}</span>
+        <p>{{ 'Thanks to an integrated manufacturing system, Al-Baron has a flexible production capacity that keeps pace with different order and project sizes, with speed of execution, precision in detail and consistency in quality.'|t }}</p>
+        <p class="home-tagline">{{ 'From order to delivery… efficiency, flexibility and quality at every step.'|t }}</p>
+      </div>
+    </div>
+
+    <div class="cap-feature split split--reverse" data-reveal>
+      <div class="cap-feature__img" data-reveal>
+        <img src="{{ file_url(directory ~ '/contact-bg.webp') }}" alt="" width="1480" height="840" loading="lazy">
+      </div>
+      <div data-reveal data-reveal-delay="1">
+        <span class="eyebrow">{{ 'World-Class Quality'|t }}</span>
+        <p>{{ 'At Al-Baron we place quality at the heart of every stage, from selecting the raw stone to the final product. We work to a certified ISO 9001 quality management system, alongside the Palestinian Quality Certificate, applying precise inspection and quality-control procedures to ensure products conform to the required specifications.'|t }}</p>
+        <p class="home-tagline">{{ 'Palestinian quality with global trust, and precision in every piece.'|t }}</p>
+        <ul class="ticklist">
+          <li>{{ 'ISO 9001 Quality Management'|t }}</li>
+          <li>{{ 'Palestinian Quality Certificate'|t }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="home-markets" data-reveal>
+      <span class="eyebrow">{{ 'Export Markets'|t }}</span>
+      <p class="home-values">{{ 'Jordan · Qatar · Kuwait · Iraq · UAE'|t }}</p>
     </div>
   </div>
 </section>

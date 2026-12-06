@@ -152,8 +152,17 @@ class ProductsController extends ControllerBase {
     foreach (self::FILTERS as $key => $def) {
       $others = $active;
       unset($others[$key]);
+      $used = [];
+      foreach ($index as $facets) {
+        foreach ($facets[$key] as $tid) {
+          $used[$tid] = TRUE;
+        }
+      }
       $options = [];
       foreach (ProductHelper::vocabularyOptions($def['vid']) as $tid => $name) {
+        if (!isset($used[$tid])) {
+          continue;
+        }
         $count = 0;
         foreach ($nodes as $nid => $node) {
           if (in_array($tid, $index[$nid][$key], TRUE) && $matches($index[$nid], $others)) {
@@ -168,6 +177,9 @@ class ProductsController extends ControllerBase {
           'active' => $is_active,
           'url' => ProductHelper::toggleUrl($active, $key, $tid),
         ];
+      }
+      if (!$options) {
+        continue;
       }
       $filters[] = [
         'key' => $key,

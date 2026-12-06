@@ -77,9 +77,27 @@ class HomeController extends ControllerBase {
       $featured[] = ProductHelper::card($node);
     }
 
+    // Only link to materials/applications that at least one product uses.
+    $used = ['field_stone_family' => [], 'field_application' => []];
+    $all_ids = $storage->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'product')
+      ->condition('status', 1)
+      ->execute();
+    foreach ($storage->loadMultiple($all_ids) as $node) {
+      foreach (array_keys($used) as $field) {
+        foreach ($node->get($field) as $item) {
+          $used[$field][(int) $item->target_id] = TRUE;
+        }
+      }
+    }
+
     // Stone families for the "explore by material" section.
     $families = [];
     foreach (ProductHelper::vocabularyOptions('stone_family') as $tid => $name) {
+      if (!isset($used['field_stone_family'][$tid])) {
+        continue;
+      }
       $families[] = [
         'name' => $name,
         'url' => ProductHelper::filterUrl('stone_family', $tid, []),
@@ -100,6 +118,9 @@ class HomeController extends ControllerBase {
 
     $applications = [];
     foreach (ProductHelper::vocabularyOptions('application') as $tid => $name) {
+      if (!isset($used['field_application'][$tid])) {
+        continue;
+      }
       $applications[] = [
         'name' => $name,
         'url' => ProductHelper::filterUrl('application', $tid, []),

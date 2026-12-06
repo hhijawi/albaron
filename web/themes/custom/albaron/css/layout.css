@@ -256,6 +256,39 @@ main {
   grid-column: 1;
   grid-row: 1;
   justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-header .social--header {
+  gap: 0.4rem;
+}
+
+.site-header .social--header a {
+  inline-size: 32px;
+  block-size: 32px;
+  color: var(--ink);
+}
+
+.site-header .social--header svg {
+  inline-size: 15px;
+  block-size: 15px;
+}
+
+.primary-nav .social--drawer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-header .social--header {
+    display: none;
+  }
+
+  .primary-nav .social--drawer {
+    display: flex;
+    margin-block-start: 1.5rem;
+  }
 }
 
 .site-header .site-branding {

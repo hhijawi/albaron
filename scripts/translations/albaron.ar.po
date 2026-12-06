@@ -732,3 +732,102 @@ msgstr "السنة"
 
 msgid "Years of craft"
 msgstr "سنوات من الحرفة"
+
+msgid "Bethlehem · Palestine"
+msgstr "بيت لحم · فلسطين"
+
+msgid "From Our Roots to the World"
+msgstr "من جذورنا إلى العالم"
+
+msgid "We carry the authenticity of the land and present it with the quality it deserves."
+msgstr "نحمل أصالة الأرض ونقدّمها بجودة تليق بها."
+
+msgid "From the Quarries of Palestine to the World"
+msgstr "من محاجر فلسطين إلى العالم"
+
+msgid "Al-Baron for Stone & Marble is a Palestinian company specialised in quarrying, manufacturing, supplying and exporting Palestinian stone, built on deep experience and specialised know-how in the stone industry."
+msgstr "شركة البارون للحجر والرخام هي شركة فلسطينية متخصصة في استخراج وتصنيع وتوريد وتصدير الحجر الفلسطيني، تستند إلى خبرة عريقة ومعرفة متخصصة في صناعة الحجر."
+
+msgid "The company owns its own quarries, from which it extracts the finest raw stone, running a fully integrated chain that begins with extraction, moves through manufacturing and finishing with the latest technology, and reaches supply and export to local and international markets around the world."
+msgstr "تمتلك الشركة محاجرها الخاصة التي تستخرج منها أجود أنواع الحجر الخام، لتدير من خلالها سلسلة متكاملة تبدأ من استخراج الحجر، مرورًا بالتصنيع والتشطيب وفق أحدث التقنيات، وصولًا إلى توريده وتصديره إلى الأسواق المحلية والدولية حول العالم."
+
+msgid "At Al-Baron we combine the authenticity of Palestinian stone with experience, precision manufacturing and modern technology to deliver high-standard stone products that meet the needs of projects and clients across diverse markets."
+msgstr "نجمع في البارون بين أصالة الحجر الفلسطيني، الخبرة، دقة التصنيع، والتكنولوجيا الحديثة لنقدم منتجات حجرية بمعايير عالية تلبي احتياجات المشاريع والعملاء في مختلف الأسواق."
+
+msgid "From the quarries of Palestine to the world, we craft from stone a legacy of global quality."
+msgstr "من محاجر فلسطين إلى العالم، نصنع من الحجر إرثًا بجودة عالمية."
+
+msgid "What Sets Us Apart"
+msgstr "ما يميزنا"
+
+msgid "Integrated from quarry to global markets"
+msgstr "تكامل من المحجر إلى الأسواق العالمية"
+
+msgid "Integration that begins at the quarry and ends in global markets. We guarantee the quality of the raw material and every manufacturing stage, and offer diverse solutions that combine the authenticity of Palestinian stone, precision manufacturing, a variety of finishes, and commitment to our clients’ needs."
+msgstr "تكامل يبدأ من المحجر وينتهي في الأسواق العالمية. نضمن جودة الخام ومراحل التصنيع، ونقدم حلولًا متنوعة تجمع بين أصالة الحجر الفلسطيني، دقة التصنيع، تنوع التشطيبات، والالتزام باحتياجات العملاء."
+
+msgid "Our Services"
+msgstr "خدماتنا"
+
+msgid "Extraction and supply of raw stone, stone cutting and manufacturing, custom finishes and sizes on request, order preparation and packing, and supply and export to local and international markets."
+msgstr "استخراج وتوريد الحجر الخام، قص وتصنيع الحجر، تنفيذ التشطيبات والمقاسات حسب الطلب، تجهيز الطلبات والتعبئة، والتوريد والتصدير للأسواق المحلية والدولية."
+
+msgid "Our Products & Finishes"
+msgstr "منتجاتنا وتشطيباتنا"
+
+msgid "We offer Palestinian stone in a wide range of finishes, including: Brushed, Bush-hammered, Pecked, Polished, Honed, Tabzeh and Matabba, with the ability to produce the sizes and specifications required for different projects."
+msgstr "نقدم الحجر الفلسطيني بمجموعة متنوعة من التشطيبات، تشمل: فرشاية، تلطيش، مسمسم، مجلي، مط، طبزة، ومطبة، مع إمكانية تنفيذ المقاسات والمواصفات المطلوبة للمشاريع المختلفة."
+
+msgid "Quality · Experience · Innovation · Commitment · Sustainability · Partnership"
+msgstr "الجودة · الخبرة · الابتكار · الالتزام · الاستدامة · الشراكة"
+
+msgid "Stone sourced from Beit Fajjar — the quarries and factory are owned by Al-Baron."
+msgstr "مصدر الحجر من بيت فجار — المحاجر والمصنع مملوكان لشركة البارون."
+
+msgid "Quality we control, from the source to the world"
+msgstr "جودة نتحكم بها من المصدر إلى العالم"
+
+msgid "From the Quarry to the World"
+msgstr "من المحجر إلى العالم"
+
+msgid "At Al-Baron we control every step to guarantee product quality from the source until it reaches the client. Our journey begins with selecting and extracting the finest stone from our own quarries, then moves to cutting, manufacturing and finishing with the latest technology, according to the required specifications and sizes. Each product then undergoes careful inspection to ensure quality, before it is prepared and packed with care to reach our clients in the best condition, whether in local or global markets."
+msgstr "في البارون نتحكم بكل خطوة لنضمن جودة المنتج من المصدر وحتى وصوله إلى العميل. تبدأ رحلتنا باختيار واستخراج أجود أنواع الحجر من محاجرنا الخاصة، ثم ننتقل إلى القص والتصنيع والتشطيب بأحدث التقنيات، وفق المواصفات والمقاسات المطلوبة. بعد ذلك يخضع كل منتج إلى فحص دقيق لضمان الجودة، قبل تجهيزه وتغليفه بعناية ليصل إلى عملائنا في أفضل حالة، سواء في الأسواق المحلية أو العالمية."
+
+msgid "Quality we control from the source, and trust that reaches the world."
+msgstr "جودة نتحكم بها من المصدر، وثقة تصل إلى العالم."
+
+msgid "Solutions Tailored to Your Needs"
+msgstr "حلول مصممة حسب احتياجاتك"
+
+msgid "At Al-Baron we employ the latest stone cutting, manufacturing and finishing technologies and equipment to turn our clients’ needs into precise, distinctive products. We provide custom sizes, finishes and details on request, giving engineers, designers and clients greater flexibility to carry out different projects, while preparing products to meet supply requirements and global markets."
+msgstr "في البارون نوظف أحدث تقنيات ومعدات قص وتصنيع وتشطيب الحجر لنحوّل احتياجات عملائنا إلى منتجات دقيقة ومميزة. نوفر مقاسات وتشطيبات وتفاصيل خاصة حسب الطلب، بما يمنح المهندسين والمصممين والعملاء مرونة أكبر في تنفيذ مختلف المشاريع، مع تجهيز المنتجات وفق متطلبات التوريد والأسواق العالمية."
+
+msgid "From concept to finished product… we shape stone the way your project demands."
+msgstr "من الفكرة إلى المنتج النهائي… نصنع الحجر كما يتطلب مشروعك."
+
+msgid "Capacity that Matches Your Ambition"
+msgstr "قدرة تلبي طموح مشاريعك"
+
+msgid "Thanks to an integrated manufacturing system, Al-Baron has a flexible production capacity that keeps pace with different order and project sizes, with speed of execution, precision in detail and consistency in quality."
+msgstr "بفضل منظومة التصنيع المتكاملة، تتمتع البارون بقدرة إنتاجية مرنة تواكب مختلف أحجام الطلبات والمشاريع، مع سرعة في التنفيذ ودقة في التفاصيل وثبات في الجودة."
+
+msgid "From order to delivery… efficiency, flexibility and quality at every step."
+msgstr "من الطلب إلى التوريد… كفاءة، مرونة، وجودة في كل خطوة."
+
+msgid "World-Class Quality"
+msgstr "جودة بمعايير عالمية"
+
+msgid "At Al-Baron we place quality at the heart of every stage, from selecting the raw stone to the final product. We work to a certified ISO 9001 quality management system, alongside the Palestinian Quality Certificate, applying precise inspection and quality-control procedures to ensure products conform to the required specifications."
+msgstr "في البارون نضع الجودة في صميم كل مرحلة، من اختيار الحجر الخام وحتى المنتج النهائي. نعمل وفق نظام إدارة جودة معتمد ISO 9001، إلى جانب شهادة الجودة الفلسطينية، مع تطبيق إجراءات دقيقة للفحص وضبط الجودة لضمان مطابقة المنتجات للمواصفات المطلوبة."
+
+msgid "Palestinian quality with global trust, and precision in every piece."
+msgstr "جودة فلسطينية بثقة عالمية، ودقة نضعها في كل قطعة."
+
+msgid "ISO 9001 Quality Management"
+msgstr "نظام إدارة الجودة ISO 9001"
+
+msgid "Palestinian Quality Certificate"
+msgstr "شهادة الجودة الفلسطينية"
+
+msgid "Jordan · Qatar · Kuwait · Iraq · UAE"
+msgstr "الأردن · قطر · الكويت · العراق · الإمارات"
