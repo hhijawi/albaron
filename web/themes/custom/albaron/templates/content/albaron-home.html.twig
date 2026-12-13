@@ -8,21 +8,23 @@
 #}
 <section class="hero hero--showcase" data-hero-gallery aria-label="{{ 'Gallery'|t }}">
   <div class="hero__media" aria-hidden="true">
-    <img class="hero__slide is-active" src="{{ file_url(directory ~ '/home-hero.webp') }}" alt="" width="1528" height="888" fetchpriority="high">
-    <img class="hero__slide" src="{{ file_url(directory ~ '/company-bg.webp') }}" alt="" width="1486" height="760" decoding="async">
-    <img class="hero__slide" src="{{ file_url(directory ~ '/capabilities-bg.webp') }}" alt="" width="1490" height="796" decoding="async">
+    <img class="hero__slide is-active" src="{{ file_url(directory ~ '/images/hero/hero-1.webp') }}" alt="" width="994" height="825" fetchpriority="high">
+    <img class="hero__slide" src="{{ file_url(directory ~ '/images/hero/hero-2.webp') }}" alt="" width="994" height="825" decoding="async">
+    <img class="hero__slide" src="{{ file_url(directory ~ '/images/hero/hero-3.webp') }}" alt="" width="994" height="825" decoding="async">
+    <img class="hero__slide" src="{{ file_url(directory ~ '/images/hero/hero-4.webp') }}" alt="" width="1536" height="1024" decoding="async">
   </div>
   <div class="container container--wide hero__layout">
     <div class="hero__inner">
       <span class="eyebrow">{{ 'Bethlehem · Palestine'|t }}</span>
       <h1>{{ 'From Our Roots to the World'|t }}</h1>
+      <span class="hero__rule" aria-hidden="true"></span>
       <p class="hero__subtitle">{{ 'We carry the authenticity of the land and present it with the quality it deserves.'|t }}</p>
       <a class="hero__collection" href="{{ path('albaron_core.products') }}">{{ 'Explore the Collection'|t }} <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
   <div class="hero__controls" hidden>
     <button type="button" data-hero-prev aria-label="{{ 'Previous image'|t }}" title="{{ 'Previous image'|t }}"><span aria-hidden="true">&larr;</span></button>
-    <span class="hero__counter" dir="ltr" aria-live="off">01 / 03</span>
+    <span class="hero__counter" dir="ltr" aria-live="off">01 / {{ "%02d"|format(4) }}</span>
     <button type="button" data-hero-next aria-label="{{ 'Next image'|t }}" title="{{ 'Next image'|t }}"><span aria-hidden="true">&rarr;</span></button>
     <button type="button" data-hero-pause data-pause-label="{{ 'Pause slideshow'|t }}" data-play-label="{{ 'Play slideshow'|t }}" aria-label="{{ 'Pause slideshow'|t }}" title="{{ 'Pause slideshow'|t }}"><span aria-hidden="true">&#10074;&#10074;</span></button>
   </div>
@@ -121,14 +123,13 @@
       </div>
       <div class="feature-card" data-reveal data-reveal-delay="1">
         <h3>{{ 'Our Products & Finishes'|t }}</h3>
-        <p>{{ 'We offer Palestinian stone in a wide range of finishes, including: Brushed, Bush-hammered, Pecked, Polished, Honed, Tabzeh and Matabba, with the ability to produce the sizes and specifications required for different projects.'|t }}</p>
+        <p>{{ 'We offer our stone in eight finishes: Brushed, Bush-hammered, Furrowed, Maat, Polished, Rough-chiseled, Scratched and Tabbouzeh, with the ability to produce the sizes and specifications required for different projects.'|t }}</p>
       </div>
       <div class="feature-card" data-reveal data-reveal-delay="2">
         <h3>{{ 'Our Values'|t }}</h3>
         <p class="home-values">{{ 'Quality · Experience · Innovation · Commitment · Sustainability · Partnership'|t }}</p>
       </div>
     </div>
-    <p class="home-source" data-reveal>{{ 'Stone sourced from Beit Fajjar — the quarries and factory are owned by Al-Baron.'|t }}</p>
   </div>
 </section>
 
@@ -179,10 +180,10 @@
       </div>
       <div data-reveal data-reveal-delay="1">
         <span class="eyebrow">{{ 'World-Class Quality'|t }}</span>
-        <p>{{ 'At Al-Baron we place quality at the heart of every stage, from selecting the raw stone to the final product. We work to a certified ISO 9001 quality management system, alongside the Palestinian Quality Certificate, applying precise inspection and quality-control procedures to ensure products conform to the required specifications.'|t }}</p>
+        <p>{{ 'At Al-Baron we place quality at the heart of every stage, from selecting the raw stone to the final product. We work to a certified ISO 9001:2015 quality management system, alongside the Palestinian Quality Certificate, applying precise inspection and quality-control procedures to ensure products conform to the required specifications.'|t }}</p>
         <p class="home-tagline">{{ 'Palestinian quality with global trust, and precision in every piece.'|t }}</p>
         <ul class="ticklist">
-          <li>{{ 'ISO 9001 Quality Management'|t }}</li>
+          <li>{{ 'ISO 9001:2015 Quality Management'|t }}</li>
           <li>{{ 'Palestinian Quality Certificate'|t }}</li>
         </ul>
       </div>
@@ -199,23 +200,21 @@
 <section class="section section--panel home-collection">
   <div class="container container--wide">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">{{ 'Projects'|t }}</span>
-      <h2>{{ 'Project Examples'|t }}</h2>
+      <span class="eyebrow">{{ 'Our Projects'|t }}</span>
+      <h2>{{ 'Built with Al-Baron Stone'|t }}</h2>
     </div>
-    <div class="grid grid--3">
+    <div class="pgal pgal--home" data-lightbox>
       {% for project in projects %}
-        <article class="card" data-reveal>
-          {% if project.image %}
-            <a class="card__media" href="{{ project.url }}" tabindex="-1" aria-hidden="true"><img src="{{ project.image.src }}" alt="" loading="lazy"></a>
-          {% endif %}
-          <div class="card__body">
-            <h3 class="card__title"><a href="{{ project.url }}">{{ project.title }}</a></h3>
-            <p>{{ project.summary }}</p>
-          </div>
-        </article>
+        {% if project.image %}
+          <figure class="pgal__item" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
+            <img src="{{ project.image.src }}" data-large="{{ project.image.large }}" alt="{{ 'Al-Baron stone project'|t }}" loading="lazy">
+          </figure>
+        {% endif %}
       {% endfor %}
     </div>
-    <a class="btn btn--ghost" href="{{ path('albaron_core.projects') }}">{{ 'Projects'|t }}</a>
+    <div style="text-align:center;margin-top:2rem;">
+      <a class="btn btn--ghost" href="{{ path('albaron_core.projects') }}">{{ 'View all projects'|t }}</a>
+    </div>
   </div>
 </section>
 {% endif %}
@@ -232,7 +231,6 @@
         <a class="home-feature-image" href="{{ latest_news.url }}" tabindex="-1" aria-hidden="true"><img src="{{ latest_news.image.large }}" alt="" loading="lazy"></a>
       {% endif %}
       <div>
-        <time datetime="{{ latest_news.datetime }}">{{ latest_news.date }}</time>
         <h3><a href="{{ latest_news.url }}">{{ latest_news.title }}</a></h3>
         <a class="btn btn--ghost" href="{{ path('albaron_core.news') }}">{{ 'All News'|t }}</a>
       </div>
@@ -247,10 +245,10 @@
     <div class="cta-band" data-reveal>
       <span class="eyebrow" style="justify-content:center;">{{ 'Start Your Project'|t }}</span>
       <h2 style="max-width:20ch;margin-inline:auto;">{{ 'Let’s bring timeless stone to your next build.'|t }}</h2>
-      <p class="lead" style="max-width:52ch;margin-inline:auto;">{{ 'Tell us about your project and our export team will respond with samples, specifications and pricing.'|t }}</p>
+      <p class="lead" style="max-width:52ch;margin-inline:auto;">{{ 'Tell us about your project and our team will respond with samples, specifications and pricing.'|t }}</p>
       <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem;">
         <a href="{{ path('albaron_core.contact') }}" class="btn btn--primary">{{ 'Request a Quote'|t }}</a>
-        <a href="{{ path('albaron_core.products') }}" class="btn btn--ghost">{{ 'Download Catalogue'|t }}</a>
+        <a href="{{ catalogue_url }}" class="btn btn--ghost" download="Al-Baron-Stone-Catalogue.pdf" type="application/pdf">{{ 'Download Catalogue'|t }}</a>
       </div>
     </div>
   </div>

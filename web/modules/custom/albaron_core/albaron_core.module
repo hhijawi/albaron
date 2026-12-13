@@ -6,6 +6,7 @@
  */
 
 use Drupal\albaron_core\ProductHelper;
+use Drupal\Core\Form\FormStateInterface;
 
 /**
  * Implements hook_preprocess_HOOK() for node.html.twig.
@@ -16,18 +17,7 @@ function albaron_core_preprocess_node(array &$variables): void {
   $node = $variables['node'];
 
   if ($node->bundle() === 'product') {
-    $variables['albaron'] = [
-      'code' => ProductHelper::scalar($node, 'field_product_code'),
-      'summary' => ProductHelper::scalar($node, 'field_summary'),
-      'family' => ProductHelper::firstTerm($node, 'field_stone_family'),
-      'colors' => ProductHelper::terms($node, 'field_color'),
-      'finishes' => ProductHelper::terms($node, 'field_finish'),
-      'applications' => ProductHelper::terms($node, 'field_application'),
-      'dimensions' => ProductHelper::scalar($node, 'field_dimensions'),
-      'thickness' => ProductHelper::scalar($node, 'field_thickness'),
-      'packaging' => ProductHelper::scalar($node, 'field_packaging'),
-      'images' => ProductHelper::images($node, 'product_thumb'),
-    ];
+    $variables['albaron'] = ProductHelper::catalog($node);
     return;
   }
 
@@ -56,6 +46,33 @@ function albaron_core_preprocess_node(array &$variables): void {
  */
 function albaron_core_theme($existing, $type, $theme, $path): array {
   return [
+    'albaron_admin_list' => [
+      'variables' => [
+        'type_key' => '',
+        'label' => '',
+        'plural' => '',
+        'icon' => '',
+        'items' => [],
+        'can_add' => FALSE,
+      ],
+    ],
+    'albaron_messages' => [
+      'variables' => [
+        'messages' => [],
+        'unread' => 0,
+      ],
+    ],
+    'albaron_dashboard' => [
+      'variables' => [
+        'user_name' => '',
+        'inbox' => [],
+        'sections' => [],
+        'recent' => [],
+        'site_url' => '',
+        'switch' => [],
+        'languages_tip' => '',
+      ],
+    ],
     'albaron_home' => [
       'variables' => [
         'featured' => [],
@@ -69,16 +86,10 @@ function albaron_core_theme($existing, $type, $theme, $path): array {
     ],
     'albaron_products' => [
       'variables' => [
-        'inner' => NULL,
-      ],
-    ],
-    'albaron_products_inner' => [
-      'variables' => [
-        'products' => [],
-        'filters' => [],
-        'active' => [],
-        'active_summary' => [],
-        'total' => 0,
+        'quarry' => [],
+        'imported' => [],
+        'cladding' => [],
+        'finishes' => [],
       ],
     ],
     'albaron_gallery' => [
@@ -121,3 +132,97 @@ function albaron_core_theme($existing, $type, $theme, $path): array {
     ],
   ];
 }
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ *
+ * Content managers land on the Al-Baron dashboard after logging in.
+ */
+function albaron_core_form_user_login_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form['#submit'][] = '_albaron_core_login_redirect';
+}
+
+/**
+ * Login submit handler: redirect to the dashboard unless a destination is set.
+ */
+function _albaron_core_login_redirect(array &$form, FormStateInterface $form_state): void {
+  if (!\Drupal::request()->query->has('destination') && \Drupal::currentUser()->hasPermission('access albaron dashboard')) {
+    $form_state->setRedirect('albaron_core.dashboard', [], ['language' => \Drupal::languageManager()->getDefaultLanguage()]);
+  }
+}
+
+
+/**
+ * Whether the current page is part of the public website (not the admin).
+ */
+function _albaron_core_is_frontend(): bool {
+  return !\Drupal::service('router.admin_context')->isAdminRoute();
+}
+
+/**
+ * Implements hook_page_top_alter().
+ *
+ * No admin toolbar on the public website, even when logged in.
+ */
+function albaron_core_page_top_alter(array &$page_top): void {
+  if (_albaron_core_is_frontend()) {
+    unset($page_top['toolbar'], $page_top['gin_toolbar'], $page_top['navigation']);
+  }
+}
+
+/**
+ * Implements hook_preprocess().
+ *
+ * No contextual "edit" pencils on the public website either.
+ */
+function albaron_core_preprocess(array &$variables): void {
+  if (isset($variables['title_suffix']['contextual_links']) && _albaron_core_is_frontend()) {
+    unset($variables['title_suffix']['contextual_links']);
+  }
+}
+
+/**
+ * Whether the current request is a form shown inside the admin popup.
+ */
+function _albaron_core_in_modal(): bool {
+  return \Drupal::request()->query->get('aba_modal') === '1';
+}
+
+/**
+ * Implements hook_form_alter().
+ *
+ * Forms opened in the admin popup finish on a tiny "done" page that closes the
+ * popup and refreshes the page underneath.
+ */
+function albaron_core_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (!_albaron_core_in_modal()) {
+    return;
+  }
+  $form['#submit'][] = '_albaron_core_modal_done';
+  foreach (['submit', 'delete', 'publish', 'unpublish'] as $button) {
+    if (isset($form['actions'][$button]['#submit'])) {
+      $form['actions'][$button]['#submit'][] = '_albaron_core_modal_done';
+    }
+  }
+}
+
+/**
+ * Submit handler: send the popup to the "done" page.
+ */
+function _albaron_core_modal_done(array &$form, FormStateInterface $form_state): void {
+  // A ?destination would win over our redirect.
+  \Drupal::request()->query->remove('destination');
+  $form_state->setRedirect('albaron_core.modal_done');
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for webform_submission.
+ *
+ * Refreshes the inbox counters in the dashboard.
+ */
+function albaron_core_webform_submission_insert(\Drupal\webform\WebformSubmissionInterface $submission): void {
+  if ($submission->getWebform()->id() === \Drupal\albaron_core\Inbox::WEBFORM) {
+    \Drupal\Core\Cache\Cache::invalidateTags([\Drupal\albaron_core\Inbox::CACHE_TAG]);
+  }
+}
+

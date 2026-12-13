@@ -1,0 +1,155 @@
+<?php
+
+/**
+ * @file
+ * Al-Baron admin theme: own shell (sidebar + top bar), no Drupal toolbar.
+ */
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ */
+function albaron_admin_preprocess_html(array &$variables): void {
+  // Our sidebar replaces the Drupal toolbar / navigation entirely.
+  unset($variables['page_top']['toolbar'], $variables['page_top']['navigation'], $variables['page_top']['gin_toolbar']);
+  $classes = $variables['attributes']['class'] ?? [];
+  if (is_array($classes)) {
+    $variables['attributes']['class'] = array_values(array_filter($classes, static fn ($c) => !preg_match('/^(toolbar|gin--)/', (string) $c)));
+  }
+  $variables['attributes']['class'][] = 'aba';
+  if (\Drupal::request()->query->get('aba_modal') === '1') {
+    $variables['attributes']['class'][] = 'aba--modal';
+  }
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function albaron_admin_page_attachments_alter(array &$attachments): void {
+  if (!empty($attachments['#attached']['library'])) {
+    $attachments['#attached']['library'] = array_values(array_filter(
+      $attachments['#attached']['library'],
+      static fn (string $library) => !preg_match('#^(gin|gin_toolbar|toolbar|navigation)/#', $library),
+    ));
+  }
+  unset($attachments['#attached']['drupalSettings']['gin']);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page.html.twig.
+ */
+function albaron_admin_preprocess_page(array &$variables): void {
+  $variables['#cache']['contexts'][] = 'url.query_args:aba_modal';
+  if (\Drupal::request()->query->get('aba_modal') === '1') {
+    $variables['aba_modal'] = TRUE;
+    return;
+  }
+  $user = \Drupal::currentUser();
+  $manager = \Drupal::languageManager();
+  $current = $manager->getCurrentLanguage()->getId();
+  $other = $current === 'ar' ? 'en' : 'ar';
+  $request = \Drupal::request();
+  $path = $request->getPathInfo();
+  $type = (string) $request->query->get('type', '');
+
+  // Section key of the current page, for the active state.
+  $active = 'dashboard';
+  $route = \Drupal::routeMatch();
+  $node = $route->getParameter('node');
+  $node_type = $route->getParameter('node_type');
+  if ($node instanceof \Drupal\node\NodeInterface) {
+    $active = $node->bundle();
+  }
+  elseif ($node_type) {
+    $active = is_object($node_type) ? $node_type->id() : $node_type;
+  }
+  elseif ($type) {
+    $active = $type;
+  }
+  elseif ($route->getRouteName() === 'albaron_core.messages') {
+    $active = 'messages';
+  }
+  elseif ($route->getRouteName() === 'albaron_core.admin_list') {
+    $active = $route->getParameter('type');
+  }
+  elseif (str_contains($path, '/taxonomy/manage/finish') || ($route->getParameter('taxonomy_term')?->bundle() ?? '') === 'finish') {
+    $active = 'finish';
+  }
+  elseif (preg_match('#/admin/content/media#', $path)) {
+    $active = 'media';
+  }
+  elseif (preg_match('#/admin/content$#', $path)) {
+    $active = 'content';
+  }
+  elseif (preg_match('#/admin/(structure|appearance|modules|config|people|reports)#', $path, $m)) {
+    $active = $m[1];
+  }
+  elseif (!str_contains($path, '/admin/albaron')) {
+    $active = '';
+  }
+
+  $link = static function (string $key, string $label, Url $url, string $icon) use ($active): ?array {
+    return $url->access() ? ['key' => $key, 'label' => $label, 'url' => $url->toString(), 'icon' => $icon, 'active' => $key === $active] : NULL;
+  };
+  $content = static fn (string $bundle) => Url::fromRoute('albaron_core.admin_list', ['type' => $bundle]);
+
+  $groups = [
+    [
+      'label' => '',
+      'items' => [
+        $link('dashboard', t('Dashboard'), Url::fromRoute('albaron_core.dashboard'), 'grid'),
+        $link('messages', t('Messages'), Url::fromRoute('albaron_core.messages'), 'mail'),
+      ],
+    ],
+    [
+      'label' => t('Website content'),
+      'items' => [
+        $link('product', t('Products'), $content('product'), 'stone'),
+        $link('cladding', t('Cladding styles'), $content('cladding'), 'wall'),
+        $link('finish', t('Finishes'), $content('finish'), 'swatch'),
+        $link('news', t('News'), $content('news'), 'news'),
+        $link('project', t('Projects'), $content('project'), 'building'),
+        $link('exhibition', t('Exhibitions'), $content('exhibition'), 'globe'),
+      ],
+    ],
+  ];
+  // Unread inquiries badge on the Messages link.
+  $unread = \Drupal\albaron_core\Inbox::unreadCount();
+  foreach ($groups[0]['items'] as &$nav_item) {
+    if ($nav_item && $nav_item['key'] === 'messages') {
+      $nav_item['badge'] = $unread;
+    }
+  }
+  unset($nav_item);
+  $variables['#cache']['tags'][] = \Drupal\albaron_core\Inbox::CACHE_TAG;
+  $variables['#cache']['tags'][] = 'webform_submission_list';
+
+  foreach ($groups as $i => &$group) {
+    $group['items'] = array_values(array_filter($group['items']));
+    if (!$group['items']) {
+      unset($groups[$i]);
+    }
+  }
+  unset($group);
+
+  $switch_url = $route->getRouteObject()
+    ? Url::fromRouteMatch($route)->setOption('language', $manager->getLanguage($other))->setOption('query', $request->query->all())
+    : Url::fromRoute('albaron_core.dashboard', [], ['language' => $manager->getLanguage($other)]);
+
+  $variables['aba'] = [
+    'groups' => array_values($groups),
+    'user_name' => $user->getDisplayName(),
+    'user_initial' => mb_strtoupper(mb_substr($user->getDisplayName(), 0, 1)),
+    'profile_url' => Url::fromRoute('entity.user.edit_form', ['user' => $user->id()])->toString(),
+    'logout_url' => Url::fromRoute('user.logout')->toString(),
+    'site_url' => Url::fromRoute('<front>')->toString(),
+    'switch_url' => $switch_url->toString(),
+    'switch_label' => $other === 'ar' ? 'العربية' : 'English',
+    'switch_lang' => $other,
+    'logo' => base_path() . \Drupal::service('extension.list.theme')->getPath('albaron') . '/logo.png',
+  ];
+  $variables['#cache']['contexts'][] = 'url.path';
+  $variables['#cache']['contexts'][] = 'url.query_args:type';
+  $variables['#cache']['contexts'][] = 'user.permissions';
+}

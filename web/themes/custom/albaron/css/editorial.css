@@ -76,6 +76,39 @@
   border-radius: var(--radius-lg);
 }
 
+.article-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.5vw, 1rem);
+  margin-block-start: 2.5rem;
+}
+
+.article-gallery__item {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+
+.article-gallery__item img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.article-gallery__item:hover img {
+  transform: scale(1.04);
+}
+
+@media (max-width: 560px) {
+  .article-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .article-body {
   margin-block-start: 1.5rem;
   color: var(--ink-soft);

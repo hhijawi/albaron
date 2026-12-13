@@ -14,13 +14,6 @@ albaron_core.products:
   requirements:
     _access: 'TRUE'
 
-albaron_core.products_ajax:
-  path: '/products-ajax'
-  defaults:
-    _controller: '\Drupal\albaron_core\Controller\ProductsController::ajax'
-  requirements:
-    _access: 'TRUE'
-
 albaron_core.projects:
   path: '/projects'
   defaults:
@@ -44,3 +37,103 @@ albaron_core.contact:
     _title: 'Contact'
   requirements:
     _access: 'TRUE'
+
+albaron_core.dashboard:
+  path: '/admin/albaron'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\DashboardController::view'
+    _title: 'Al-Baron Dashboard'
+  requirements:
+    _permission: 'access albaron dashboard'
+  options:
+    _admin_route: TRUE
+
+albaron_core.modal_done:
+  path: '/admin/albaron/done'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\DashboardController::modalDone'
+  requirements:
+    _permission: 'access albaron dashboard'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+
+albaron_core.admin_list:
+  path: '/admin/albaron/manage/{type}'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\AdminApiController::listPage'
+    _title_callback: '\Drupal\albaron_core\Controller\AdminApiController::listTitle'
+  requirements:
+    _permission: 'access albaron dashboard'
+    type: 'product|cladding|finish|news|project|exhibition'
+  options:
+    _admin_route: TRUE
+
+albaron_core.admin_api_load:
+  path: '/admin/albaron/api/{type}/{id}'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\AdminApiController::load'
+  methods: [GET]
+  requirements:
+    _permission: 'access albaron dashboard'
+    type: 'product|cladding|finish|news|project|exhibition'
+    id: 'new|\d+'
+  options:
+    _admin_route: TRUE
+
+albaron_core.admin_api_save:
+  path: '/admin/albaron/api/{type}/{id}'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\AdminApiController::save'
+  methods: [POST]
+  requirements:
+    _permission: 'access albaron dashboard'
+    _csrf_request_header_token: 'TRUE'
+    type: 'product|cladding|finish|news|project|exhibition'
+    id: 'new|\d+'
+  options:
+    _admin_route: TRUE
+
+albaron_core.admin_api_delete:
+  path: '/admin/albaron/api/{type}/{id}/delete'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\AdminApiController::delete'
+  methods: [POST]
+  requirements:
+    _permission: 'access albaron dashboard'
+    _csrf_request_header_token: 'TRUE'
+    type: 'product|cladding|finish|news|project|exhibition'
+    id: '\d+'
+  options:
+    _admin_route: TRUE
+albaron_core.messages:
+  path: '/admin/albaron/messages'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\MessagesController::page'
+    _title_callback: '\Drupal\albaron_core\Controller\MessagesController::title'
+  requirements:
+    _permission: 'access albaron dashboard'
+  options:
+    _admin_route: TRUE
+albaron_core.message_read:
+  path: '/admin/albaron/api/message/{sid}/read'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\MessagesController::read'
+  methods: [POST]
+  requirements:
+    _permission: 'access albaron dashboard'
+    _csrf_request_header_token: 'TRUE'
+    sid: '\d+'
+  options:
+    _admin_route: TRUE
+albaron_core.message_delete:
+  path: '/admin/albaron/api/message/{sid}/delete'
+  defaults:
+    _controller: '\Drupal\albaron_core\Controller\MessagesController::delete'
+  methods: [POST]
+  requirements:
+    _permission: 'access albaron dashboard'
+    _csrf_request_header_token: 'TRUE'
+    sid: '\d+'
+  options:
+    _admin_route: TRUE

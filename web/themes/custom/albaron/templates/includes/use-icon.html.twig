@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Line icon for a catalogue "Where it works" use, or "cut" for Cut to size.
+ * Variables: use (floors|wall_cladding|stairs|kitchen_top|cut).
+ */
+#}
+<svg class="use-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+  {% if use == 'floors' %}
+    <path d="M4 24 10 12h12l6 12z"/><path d="M7 18h18M13 12l-2 12M19 12l2 12"/>
+  {% elseif use == 'wall_cladding' %}
+    <rect x="4" y="6" width="24" height="20"/><path d="M4 12.7h24M4 19.3h24M12 6v6.7M20 6v6.7M8 12.7v6.6M16 12.7v6.6M24 12.7v6.6M12 19.3V26M20 19.3V26"/>
+  {% elseif use == 'stairs' %}
+    <path d="M4 27h6v-6h6v-6h6V9h6"/><path d="M4 27h24"/>
+  {% elseif use == 'kitchen_top' %}
+    <path d="M3 13h26v3H3z"/><path d="M5 16v11h22V16M16 16v11M11 21h2M19 21h2"/><path d="M21 13V7h4v2"/>
+  {% else %}
+    <path d="m5 22 17-17 5 5-17 17H5z"/><path d="m9 18 2 2M12 15l2 2M15 12l2 2M18 9l2 2"/>
+  {% endif %}
+</svg>

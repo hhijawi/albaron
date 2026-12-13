@@ -1,0 +1,6 @@
+albaron_core.dashboard:
+  title: 'Al-Baron'
+  description: 'Manage products, news, projects, exhibitions and finishes.'
+  route_name: albaron_core.dashboard
+  parent: system.admin
+  weight: -100

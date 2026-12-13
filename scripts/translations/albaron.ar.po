@@ -58,8 +58,8 @@ msgstr "إرثٌ من الحجر، مصقولٌ لأرقى المشاريع في
 msgid "A material with centuries of character."
 msgstr "مادةٌ تحمل طابعاً يمتدّ عبر القرون."
 
-msgid "A reply from our export team, typically within one business day"
-msgstr "ردٌّ من فريق التصدير لدينا، عادةً خلال يوم عمل واحد"
+msgid "A reply from our team, typically within one business day"
+msgstr "ردٌّ من فريقنا، عادةً خلال يوم عمل واحد"
 
 msgid "Project Examples"
 msgstr "نماذج مشاريع"
@@ -268,8 +268,8 @@ msgstr "الامتثال للتصدير"
 msgid "Export Excellence"
 msgstr "تميُّزٌ في التصدير"
 
-msgid "Export Inquiries"
-msgstr "استفسارات التصدير"
+msgid "Inquiries & Quotes"
+msgstr "الاستفسارات وعروض الأسعار"
 
 msgid "Export Markets"
 msgstr "أسواق التصدير"
@@ -487,8 +487,8 @@ msgstr "تشطيبات مصقولة ومجلوّة ومفرشاة ومطروقة
 msgid "Precision"
 msgstr "الدقة"
 
-msgid "Premium Palestinian natural stone & marble from Bethlehem — quarried, crafted and delivered for export projects worldwide."
-msgstr "حجرٌ ورخامٌ فلسطيني طبيعي فاخر من بيت لحم — مُستخرَج ومُشكَّل ومُوصَّل لمشاريع التصدير حول العالم."
+msgid "Premium Palestinian natural stone & marble from Bethlehem — quarried, crafted and delivered for projects locally and worldwide."
+msgstr "حجرٌ ورخامٌ فلسطيني طبيعي فاخر من بيت لحم — مُستخرَج ومُشكَّل ومُوصَّل للمشاريع محلياً وحول العالم."
 
 msgid "Premium natural stone & marble — quarried, hand-finished and export-ready for architects, developers and stone traders worldwide."
 msgstr "حجرٌ ورخامٌ طبيعي فاخر — مُستخرَج ومُشطَّب يدوياً وجاهز للتصدير للمعماريين والمطوّرين وتجار الحجر حول العالم."
@@ -640,11 +640,11 @@ msgstr "البيانات الفنية"
 msgid "Technical Data Sheets"
 msgstr "صحائف البيانات الفنية"
 
-msgid "Tell us about your project and our export team will respond with samples, specifications and pricing."
-msgstr "أخبرنا عن مشروعك وسيردّ فريق التصدير لدينا بالعينات والمواصفات والأسعار."
+msgid "Tell us about your project and our team will respond with samples, specifications and pricing."
+msgstr "أخبرنا عن مشروعك وسيردّ فريقنا بالعينات والمواصفات والأسعار."
 
-msgid "Tell us about your project — material, finish and quantity — and our export team will respond with samples, specifications and pricing."
-msgstr "أخبرنا عن مشروعك — المادة والتشطيب والكمية — وسيردّ فريق التصدير لدينا بالعينات والمواصفات والأسعار."
+msgid "Tell us about your project — material, finish and quantity — and our team will respond with samples, specifications and pricing."
+msgstr "أخبرنا عن مشروعك — المادة والتشطيب والكمية — وسيردّ فريقنا بالعينات والمواصفات والأسعار."
 
 msgid "That control is what lets us promise consistency at scale: the same colour, the same calibration and the same finish, order after order."
 msgstr "هذا التحكُّم هو ما يتيح لنا ضمان التناسق على نطاق واسع: اللون نفسه، والمعايرة نفسها، والتشطيب نفسه، طلباً بعد طلب."
@@ -775,8 +775,8 @@ msgstr "استخراج وتوريد الحجر الخام، قص وتصنيع ا
 msgid "Our Products & Finishes"
 msgstr "منتجاتنا وتشطيباتنا"
 
-msgid "We offer Palestinian stone in a wide range of finishes, including: Brushed, Bush-hammered, Pecked, Polished, Honed, Tabzeh and Matabba, with the ability to produce the sizes and specifications required for different projects."
-msgstr "نقدم الحجر الفلسطيني بمجموعة متنوعة من التشطيبات، تشمل: فرشاية، تلطيش، مسمسم، مجلي، مط، طبزة، ومطبة، مع إمكانية تنفيذ المقاسات والمواصفات المطلوبة للمشاريع المختلفة."
+msgid "We offer our stone in eight finishes: Brushed, Bush-hammered, Furrowed, Maat, Polished, Rough-chiseled, Scratched and Tabbouzeh, with the ability to produce the sizes and specifications required for different projects."
+msgstr "نقدّم حجرنا بثمانية تشطيبات: Brushed وBush-hammered وFurrowed وMaat وPolished وRough-chiseled وScratched وTabbouzeh، مع إمكانية تنفيذ المقاسات والمواصفات المطلوبة للمشاريع المختلفة."
 
 msgid "Quality · Experience · Innovation · Commitment · Sustainability · Partnership"
 msgstr "الجودة · الخبرة · الابتكار · الالتزام · الاستدامة · الشراكة"
@@ -817,17 +817,488 @@ msgstr "من الطلب إلى التوريد… كفاءة، مرونة، وج�
 msgid "World-Class Quality"
 msgstr "جودة بمعايير عالمية"
 
-msgid "At Al-Baron we place quality at the heart of every stage, from selecting the raw stone to the final product. We work to a certified ISO 9001 quality management system, alongside the Palestinian Quality Certificate, applying precise inspection and quality-control procedures to ensure products conform to the required specifications."
-msgstr "في البارون نضع الجودة في صميم كل مرحلة، من اختيار الحجر الخام وحتى المنتج النهائي. نعمل وفق نظام إدارة جودة معتمد ISO 9001، إلى جانب شهادة الجودة الفلسطينية، مع تطبيق إجراءات دقيقة للفحص وضبط الجودة لضمان مطابقة المنتجات للمواصفات المطلوبة."
+msgid "At Al-Baron we place quality at the heart of every stage, from selecting the raw stone to the final product. We work to a certified ISO 9001:2015 quality management system, alongside the Palestinian Quality Certificate, applying precise inspection and quality-control procedures to ensure products conform to the required specifications."
+msgstr "في البارون نضع الجودة في صميم كل مرحلة، من اختيار الحجر الخام وحتى المنتج النهائي. نعمل وفق نظام إدارة جودة معتمد ISO 9001:2015، إلى جانب شهادة الجودة الفلسطينية، مع تطبيق إجراءات دقيقة للفحص وضبط الجودة لضمان مطابقة المنتجات للمواصفات المطلوبة."
 
 msgid "Palestinian quality with global trust, and precision in every piece."
 msgstr "جودة فلسطينية بثقة عالمية، ودقة نضعها في كل قطعة."
 
-msgid "ISO 9001 Quality Management"
-msgstr "نظام إدارة الجودة ISO 9001"
+msgid "ISO 9001:2015 Quality Management"
+msgstr "نظام إدارة الجودة ISO 9001:2015"
 
 msgid "Palestinian Quality Certificate"
 msgstr "شهادة الجودة الفلسطينية"
 
 msgid "Jordan · Qatar · Kuwait · Iraq · UAE"
 msgstr "الأردن · قطر · الكويت · العراق · الإمارات"
+
+msgid "Mobile"
+msgstr "الجوال"
+
+msgid "Accredited & Licensed"
+msgstr "معتمدون ومرخّصون"
+
+msgid "Certified Quality,"
+msgstr "جودة معتمدة،"
+
+msgid "Officially Recognised"
+msgstr "واعتراف رسمي"
+
+msgid "Every Al-Baron stone is backed by recognised national and international standards for quality, safety and environmental responsibility."
+msgstr "تستند كل قطعة حجر من البارون إلى معايير وطنية ودولية معتمدة في الجودة والسلامة والمسؤولية البيئية."
+
+msgid "View certificate"
+msgstr "عرض الشهادة"
+
+msgid "Est. 1985"
+msgstr "تأسست عام 1985"
+
+msgid "Since"
+msgstr "منذ"
+
+msgid "Sameeh Mohammad Khalil Thawabteh"
+msgstr "سميح محمد خليل ثوابته"
+
+msgid "Chairman of the Board"
+msgstr "رئيس مجلس الإدارة"
+
+msgid "Chairman’s Message"
+msgstr "كلمة رئيس مجلس الإدارة"
+
+msgid "A Family Legacy…"
+msgstr "إرث عائلي..."
+
+msgid "and an Industrial Vision for the Future"
+msgstr "ورؤية صناعية نحو المستقبل"
+
+msgid "Founded in 1985, Al-Baron Company for Quarries and Crushers builds on a proud family heritage in the stone industry, transforming generations of expertise into an integrated industrial enterprise."
+msgstr "تأسست شركة البارون للمقالع والكسارات عام 1985، امتداداً لإرث عائلي عريق في مجال الحجر، وانطلاقاً من رؤية تهدف إلى تطوير هذا الإرث وتحويله إلى صرح صناعي متكامل."
+
+msgid "Starting with stone extraction, Al-Baron expanded into crushing facilities and advanced manufacturing plants, producing natural stone and marble in various types and finishes for local and international markets."
+msgstr "بدأت الشركة مسيرتها في مجال استخراج الحجر من المحاجر، ثم واصلت التوسع والتطور من خلال إنشاء الكسارات وتطوير المصانع وخطوط الإنتاج، وصولاً إلى تصنيع الحجر والرخام بمختلف أنواعه وتشطيباته، وتوسيع نطاق أعمالها نحو الأسواق الخارجية والتصدير."
+
+msgid "Combining family heritage with technological innovation, we invest in modern equipment and skilled professionals to maintain the highest standards of quality."
+msgstr "وقد استندت مسيرة الشركة إلى الخبرة المتوارثة عبر الأجيال، والحرص على الجمع بين أصالة العمل العائلي والتطور التكنولوجي، والاستثمار في المعدات الحديثة والكوادر البشرية المؤهلة، بما يضمن أعلى معايير الجودة."
+
+msgid "Today, our dedicated team of approximately 200 employees across production, administration, and sales drives our continued growth and strengthens our market presence."
+msgstr "ونفخر اليوم بفريق عملنا الذي يضم ما يقارب 200 موظفاً وكادراً من العاملين في المحاجر والكسارات والمصانع والإدارة، بالإضافة إلى مندوبي المبيعات وممثلي الشركة، الذين يشكلون معاً منظومة عمل متكاملة تسهم في تحقيق أهدافنا وتعزيز حضورنا في الأسواق."
+
+msgid "Our Factory in Bethlehem"
+msgstr "مصنعنا في بيت لحم"
+
+msgid "About the Factory"
+msgstr "نبذة عن المصنع"
+
+msgid "Al-Baron Stone & Marble is a Palestinian company specialising in the extraction, processing and export of natural stone and marble, backed by more than 50 years of industrial expertise passed down through generations."
+msgstr "تُعدّ شركة البارون للحجر والرخام من الشركات الفلسطينية المتخصصة في استخراج وتصنيع وتصدير الحجر الطبيعي والرخام، مستندةً إلى خبرة صناعية متوارثة تمتد لأكثر من 50 عاماً."
+
+msgid "Located in Bethlehem, our factory spans over 20,000 square metres and supports more than 200 workers through direct and indirect employment, operating within an integrated manufacturing system equipped with modern production lines and advanced technologies."
+msgstr "يمتد مصنع البارون في بيت لحم على مساحة تزيد عن 20,000 متر مربع، ويعمل فيه أكثر من 200 عامل بشكل مباشر وغير مباشر، ضمن منظومة صناعية متكاملة تعتمد على خطوط إنتاج حديثة وتقنيات متطورة."
+
+msgid "The factory offers a diverse range of natural stones in various colours, sizes and finishes, providing architectural solutions for flooring, exterior façades and interior cladding to meet the demands of large-scale projects across local and international markets."
+msgstr "يقدم المصنع مجموعة متنوعة من الأحجار الطبيعية بمختلف الألوان والمقاسات والتشطيبات، وحلولاً معمارية للأرضيات والواجهات والكسوة الداخلية، بما يلبي متطلبات المشاريع الكبرى في الأسواق المحلية والدولية."
+
+msgid "Al-Baron factory exterior with solar roof"
+msgstr "واجهة مصنع البارون وسقفه المغطّى بالألواح الشمسية"
+
+msgid "Inside the Al-Baron factory production hall"
+msgstr "داخل صالة الإنتاج في مصنع البارون"
+
+msgid "Al-Baron factory yard and loading gate"
+msgstr "ساحة مصنع البارون وبوابة التحميل"
+
+msgid "Years of expertise"
+msgstr "عاماً من الخبرة"
+
+msgid "m² factory area"
+msgstr "م² مساحة المصنع"
+
+msgid "Workers"
+msgstr "عامل"
+
+msgid "A Presence Beyond Borders"
+msgstr "حضور يتجاوز الحدود"
+
+msgid "Participating Exhibitions"
+msgstr "المعارض المشاركة"
+
+msgid "Al-Baron Stone & Marble strengthens its presence in regional and international markets by taking part in specialised trade exhibitions, meeting companies, suppliers and customers from around the world, widening the horizons of cooperation and opening new markets for Palestinian stone."
+msgstr "تحرص شركة البارون للحجر والرخام على تعزيز حضورها في الأسواق الإقليمية والدولية من خلال المشاركة في المعارض التجارية المتخصصة، والتواصل مع الشركات والموردين والعملاء من مختلف أنحاء العالم، بما يسهم في توسيع آفاق التعاون وفتح أسواق جديدة للحجر الفلسطيني."
+
+msgid "Our Main International Exhibitions"
+msgstr "أبرز مشاركاتنا في المعارض الدولية"
+
+msgid "Al-Baron stand at an international exhibition"
+msgstr "جناح البارون في معرض دولي"
+
+msgid "Al-Baron Stone & Marble — From the Land of Palestine to Global Markets"
+msgstr "البارون للحجر والرخام — من أرض فلسطين إلى الأسواق العالمية"
+
+msgid "The Big 5 Exhibition"
+msgstr "معرض الخمس الكبار"
+
+msgid "Dubai, UAE"
+msgstr "دبي، الإمارات العربية المتحدة"
+
+msgid "Baghdad International Fair"
+msgstr "معرض بغداد الدولي"
+
+msgid "Iraq"
+msgstr "العراق"
+
+msgid "Jordan Build Exhibition"
+msgstr "معرض الأردن للبناء"
+
+msgid "Jordan"
+msgstr "الأردن"
+
+msgid "Izmir Stone & Marble Fair"
+msgstr "معرض إزمير للحجر والرخام"
+
+msgid "Türkiye"
+msgstr "تركيا"
+
+msgid "Verona Exhibition"
+msgstr "معرض فيرونا"
+
+msgid "Italy"
+msgstr "إيطاليا"
+
+msgid "Water absorption (%)"
+msgstr "امتصاص الماء (%)"
+
+msgid "Specific Gravity"
+msgstr "الكثافة النوعية"
+
+msgid "Compressive strength (Dry), MPa"
+msgstr "مقاومة الضغط (جاف)، ميغاباسكال"
+
+msgid "Compressive strength (Wet), MPa"
+msgstr "مقاومة الضغط (رطب)، ميغاباسكال"
+
+msgid "Flexural Strength (MPa)"
+msgstr "مقاومة الانحناء (ميغاباسكال)"
+
+msgid "Groove Length (mm)"
+msgstr "طول أخدود التآكل (مم)"
+
+msgid "Where it works"
+msgstr "مجالات الاستخدام"
+
+msgid "Cut to size"
+msgstr "قصّ حسب المقاس"
+
+msgid "Project reference"
+msgstr "مشروع مرجعي"
+
+msgid "Specification"
+msgstr "المواصفة"
+
+msgid "Result"
+msgstr "النتيجة"
+
+msgid "All products"
+msgstr "جميع المنتجات"
+
+msgid "View specifications"
+msgstr "عرض المواصفات"
+
+msgid "Our Quarry Products"
+msgstr "منتجات محاجرنا"
+
+msgid "Beyond Our Quarries"
+msgstr "من مختلف أنحاء العالم"
+
+msgid "Imported Products"
+msgstr "المنتجات المستوردة"
+
+msgid "Quality stone, sourced worldwide."
+msgstr "حجر عالي الجودة من حول العالم."
+
+msgid "Alongside our own quarry stones, Al-Baron brings selected natural stones from trusted sources abroad, giving clients a wider range of colours, textures and performance for every project."
+msgstr "إلى جانب أحجار محاجرنا، تقدّم البارون أحجارًا طبيعية مختارة من مصادر موثوقة حول العالم، لتمنح عملائنا تنوعًا أوسع في الألوان والملمس والأداء لكل مشروع."
+
+msgid "Natural stone from our own quarries in Palestine, alongside selected stones imported from trusted sources around the world."
+msgstr "حجر طبيعي من محاجرنا الخاصة في فلسطين، إلى جانب أحجار مختارة مستوردة من مصادر موثوقة حول العالم."
+
+msgid "Albaron Signature Collection"
+msgstr "مجموعة البارون المميّزة"
+
+msgid "Exterior Cladding Stones"
+msgstr "أحجار الكسوة الخارجية"
+
+msgid "Natural stone built to last: facades, boundary walls, gates and garden features."
+msgstr "حجر طبيعي يدوم طويلاً: للواجهات والأسوار والبوابات وعناصر الحدائق."
+
+msgid "From the Heart of the Quarry"
+msgstr "من قلب المحجر"
+
+msgid "About Our Quarries"
+msgstr "نبذة عن المحاجر"
+
+msgid "Al-Baron’s quarries are where our story began, representing the roots of our business and the cornerstone of our success. The company owns more than 20 quarries across various locations, with an annual production of approximately 50,000 cubic metres of natural stone blocks."
+msgstr "مقالع البارون هي أصل حكاية شركة البارون، وهي المجال الأصيل للشركة، وتشكل حجر الأساس للشركة، حيث تمتلك أكثر من 20 محجراً موزعة على أكثر من منطقة، وتنتج ما يقارب 50 ألف متر مكعب سنوياً من الكتل الحجرية."
+
+msgid "Our quarries offer a diverse range of stone colours, giving us a competitive advantage in ensuring colour consistency, supplying large quantities to our factories and customers, and maintaining competitive market prices."
+msgstr "وتمتاز بعدة ألوان، ما يميز الشركة بقدرتها على التنافس بتوحيد ألوان الحجر المطلوب، وتوفير كميات ضخمة لمصانعنا وزبائننا، والقدرة على منافسة أسعار السوق."
+
+msgid "We do not simply sell stone. We offer a treasure of our land, and a living piece of our history."
+msgstr "نحن لا نبيع الحجر فقط، بل نقدّم كنزاً من أرضنا، وقطعةً حيّةً من تاريخنا."
+
+msgid "Quarries"
+msgstr "محجراً"
+
+msgid "m³ of stone blocks a year"
+msgstr "م³ من الكتل الحجرية سنوياً"
+
+msgid "Al-Baron quarry"
+msgstr "أحد محاجر البارون"
+
+msgid "Product categories"
+msgstr "فئات المنتجات"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+msgid "Manage products, news, projects and exhibitions."
+msgstr "إدارة المنتجات والأخبار والمشاريع والمعارض."
+
+msgid "Enter your username or email and we will send you a reset link."
+msgstr "أدخل اسم المستخدم أو البريد الإلكتروني وسنرسل لك رابطاً لإعادة التعيين."
+
+msgid "Back to website"
+msgstr "العودة إلى الموقع"
+
+msgid "Forgot your password?"
+msgstr "نسيت كلمة المرور؟"
+
+msgid "Back to sign in"
+msgstr "العودة لتسجيل الدخول"
+
+msgid "Al-Baron Dashboard"
+msgstr "لوحة تحكم البارون"
+
+msgid "Manage products, news, projects, exhibitions and finishes."
+msgstr "إدارة المنتجات والأخبار والمشاريع والمعارض والتشطيبات."
+
+msgid "Quarry and imported stones with their specifications and images."
+msgstr "أحجار المحاجر والأحجار المستوردة مع مواصفاتها وصورها."
+
+msgid "Cladding styles"
+msgstr "أنماط الكسوة"
+
+msgid "Signature Collection exterior cladding with photo galleries."
+msgstr "أحجار الكسوة الخارجية من المجموعة المميّزة مع معارض الصور."
+
+msgid "Surface finishes and their swatch images."
+msgstr "تشطيبات السطح وصور عيّناتها."
+
+msgid "Company news articles."
+msgstr "أخبار الشركة."
+
+msgid "Project references with photos."
+msgstr "المشاريع المرجعية مع صورها."
+
+msgid "Exhibitions"
+msgstr "المعارض"
+
+msgid "Participating exhibitions shown on About Us."
+msgstr "المعارض المشاركة المعروضة في صفحة من نحن."
+
+msgid "Every item has an English and an Arabic version: after saving, open the <strong>Translate</strong> tab to edit the other language."
+msgstr "لكل عنصر نسخة عربية وأخرى إنجليزية: بعد الحفظ افتح تبويب <strong>ترجمة</strong> لتعديل اللغة الأخرى."
+
+msgid "Al-Baron Stone & Marble"
+msgstr "البارون للحجر والرخام"
+
+msgid "Welcome back, @name"
+msgstr "أهلاً بعودتك، @name"
+
+msgid "Manage everything visitors see on the website, in English and Arabic."
+msgstr "أدِر كل ما يراه الزوّار على الموقع، باللغتين العربية والإنجليزية."
+
+msgid "View website"
+msgstr "عرض الموقع"
+
+msgid "Content"
+msgstr "المحتوى"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Manage"
+msgstr "إدارة"
+
+msgid "View on website"
+msgstr "عرض على الموقع"
+
+msgid "Recently updated"
+msgstr "آخر التحديثات"
+
+msgid "Unpublished"
+msgstr "غير منشور"
+
+msgid "@time ago"
+msgstr "منذ @time"
+
+msgid "Nothing yet."
+msgstr "لا يوجد شيء بعد."
+
+msgid "Good to know"
+msgstr "معلومات مفيدة"
+
+msgid "Order: items with a lower <strong>Order</strong> number appear first on the website."
+msgstr "الترتيب: العناصر ذات رقم <strong>الترتيب</strong> الأصغر تظهر أولاً على الموقع."
+
+msgid "Hide without deleting: untick <strong>Published</strong>."
+msgstr "للإخفاء دون حذف: ألغِ تحديد <strong>منشور</strong>."
+
+msgid "Images: upload JPG, PNG or WebP. Wide stone textures work best for products."
+msgstr "الصور: ارفع ملفات JPG أو PNG أو WebP. صور الحجر العريضة هي الأنسب للمنتجات."
+
+msgid "Administration menu"
+msgstr "قائمة الإدارة"
+
+msgid "Control panel"
+msgstr "لوحة التحكم"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Website content"
+msgstr "محتوى الموقع"
+
+msgid "Pages"
+msgstr "الصفحات"
+
+msgid "Library"
+msgstr "المكتبة"
+
+msgid "All content"
+msgstr "كل المحتوى"
+
+msgid "Media"
+msgstr "الوسائط"
+
+msgid "System"
+msgstr "النظام"
+
+msgid "Users"
+msgstr "المستخدمون"
+
+msgid "Structure"
+msgstr "البنية"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Extend"
+msgstr "الإضافات"
+
+msgid "Configuration"
+msgstr "الإعدادات"
+
+msgid "Reports"
+msgstr "التقارير"
+
+msgid "Menu"
+msgstr "القائمة"
+
+msgid "My account"
+msgstr "حسابي"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "Search…"
+msgstr "بحث…"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Hidden"
+msgstr "مخفي"
+
+msgid "No matches."
+msgstr "لا توجد نتائج."
+
+msgid "Nothing here yet."
+msgstr "لا يوجد شيء هنا بعد."
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Our Projects"
+msgstr "مشاريعنا"
+
+msgid "A selection of buildings, villas and facades built with Al-Baron natural stone."
+msgstr "مجموعة مختارة من المباني والفلل والواجهات المنفّذة بحجر البارون الطبيعي."
+
+msgid "Al-Baron stone project"
+msgstr "مشروع بحجر البارون"
+
+msgid "Built with Al-Baron Stone"
+msgstr "منفّذة بحجر البارون"
+
+msgid "View all projects"
+msgstr "عرض جميع المشاريع"
+
+msgid "Clean Energy"
+msgstr "طاقة نظيفة"
+
+msgid "Eco-Friendly Production"
+msgstr "إنتاج صديق للبيئة"
+
+msgid "Our production is powered by the sun. Solar panels cover the factory roof, turning Palestinian sunlight into clean electricity, reducing our carbon footprint and our reliance on conventional energy — a commitment to a cleaner future for the stone industry and for generations to come."
+msgstr "إنتاجنا يعمل بطاقة الشمس. تغطي الألواح الشمسية سقف المصنع لتحوّل شمس فلسطين إلى كهرباء نظيفة، فتقلّل بصمتنا الكربونية واعتمادنا على الطاقة التقليدية، التزاماً منا بمستقبل أنظف لصناعة الحجر وللأجيال القادمة."
+
+msgid "Solar panels on the Al-Baron factory roof"
+msgstr "ألواح شمسية على سقف مصنع البارون"
+
+msgid "Messages"
+msgstr "الرسائل"
+
+msgid "message"
+msgstr "رسالة"
+
+msgid "messages"
+msgstr "رسائل"
+
+msgid "unread"
+msgstr "غير مقروءة"
+
+msgid "Unread"
+msgstr "غير مقروءة"
+
+msgid "Select a message to read it."
+msgstr "اختر رسالة لقراءتها."
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Reply by email"
+msgstr "الرد بالبريد الإلكتروني"
+
+msgid "No messages yet. Inquiries sent from the contact form on the website will appear here."
+msgstr "لا توجد رسائل بعد. ستظهر هنا الاستفسارات المرسلة من نموذج التواصل على الموقع."
+
+msgid "Messages from the website"
+msgstr "رسائل الموقع"
+
+msgid "You have 1 new inquiry."
+msgstr "لديك استفسار جديد واحد."
+
+msgid "You have @count new inquiries."
+msgstr "لديك @count استفسارات جديدة."
+
+msgid "No new inquiries. @count in total."
+msgstr "لا توجد استفسارات جديدة. المجموع @count."
+
+msgid "No inquiries yet. Messages from the contact form will appear here."
+msgstr "لا توجد استفسارات بعد. ستظهر هنا رسائل نموذج التواصل."
+
+msgid "Open inbox"
+msgstr "فتح صندوق الرسائل"

@@ -1,0 +1,114 @@
+{#
+/**
+ * @file
+ * Al-Baron admin dashboard.
+ *
+ * Variables: user_name, sections[], recent[], site_url, switch, languages_tip.
+ */
+#}
+{% set icons = {
+  stone: '<path d="M4 9.5 9 4h6l5 5.5-8 10.5z"/><path d="M4 9.5h16M9 4l3 15.5L15 4"/>',
+  wall: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 4v5.3M6 9.3v5.4M12 9.3v5.4M18 9.3v5.4M9 14.7V20M15 14.7V20"/>',
+  swatch: '<rect x="3" y="3" width="8" height="18" rx="1.5"/><path d="m11 7 5-2.5 4 9-9 5"/><circle cx="7" cy="17" r="1.2"/>',
+  news: '<path d="M5 4h12v16H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z"/><path d="M17 8h3v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4"/>',
+  building: '<path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5M8 10h2M14 10h2M8 13.5h2M14 13.5h2"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/>',
+} %}
+
+<div class="abd">
+  <header class="abd-hero">
+    <div class="abd-hero__brand">
+      <span class="abd-hero__mark" aria-hidden="true">AB</span>
+      <div>
+        <p class="abd-hero__eyebrow">{{ 'Al-Baron Stone & Marble'|t }}</p>
+        <h1 class="abd-hero__title">{{ 'Welcome back, @name'|t({'@name': user_name}) }}</h1>
+        <p class="abd-hero__lead">{{ 'Manage everything visitors see on the website, in English and Arabic.'|t }}</p>
+      </div>
+    </div>
+    <div class="abd-hero__actions">
+    {% if switch %}
+      <a class="abd-lang" href="{{ switch.url }}" lang="{{ switch.lang }}" hreflang="{{ switch.lang }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg>
+        {{ switch.label }}
+      </a>
+    {% endif %}
+    <a class="abd-btn abd-btn--ghost" href="{{ site_url }}" target="_blank" rel="noopener">
+      {{ 'View website'|t }}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+    </a>
+    </div>
+  </header>
+
+  {% if inbox %}
+    <a class="abd-inbox{{ inbox.unread ? ' has-unread' }}" href="{{ inbox.url }}">
+      <span class="abd-inbox__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        {% if inbox.unread %}<span class="abd-inbox__badge">{{ inbox.unread }}</span>{% endif %}
+      </span>
+      <span class="abd-inbox__text">
+        <strong>{{ 'Messages from the website'|t }}</strong>
+        <span>
+          {% if inbox.unread %}
+            {{ inbox.unread == 1 ? 'You have 1 new inquiry.'|t : 'You have @count new inquiries.'|t({'@count': inbox.unread}) }}
+          {% elseif inbox.total %}
+            {{ 'No new inquiries. @count in total.'|t({'@count': inbox.total}) }}
+          {% else %}
+            {{ 'No inquiries yet. Messages from the contact form will appear here.'|t }}
+          {% endif %}
+        </span>
+      </span>
+      <span class="abd-inbox__go">{{ 'Open inbox'|t }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  {% endif %}
+
+  <section class="abd-grid" aria-label="{{ 'Content'|t }}">
+    {% for s in sections %}
+      <article class="abd-card abd-card--{{ s.key }}">
+        <div class="abd-card__top">
+          <span class="abd-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">{{ icons[s.icon]|raw }}</svg></span>
+          <span class="abd-card__count">{{ s.count }}</span>
+        </div>
+        <h2 class="abd-card__title">{{ s.label }}</h2>
+        <p class="abd-card__desc">{{ s.description }}</p>
+        <div class="abd-card__actions">
+          {% if s.can_add %}<button type="button" class="abd-btn abd-btn--gold" data-aba-form="{{ s.key }}" data-aba-id="new"><span aria-hidden="true">+</span> {{ 'Add'|t }}</button>{% endif %}
+          <a class="abd-btn abd-btn--ghost" href="{{ s.list }}">{{ 'Manage'|t }}</a>
+          {% if s.public %}<a class="abd-card__view" href="{{ s.public }}" target="_blank" rel="noopener" title="{{ 'View on website'|t }}" aria-label="{{ 'View on website'|t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  <div class="abd-lower">
+    <section class="abd-panel" aria-labelledby="abd-recent">
+      <h2 id="abd-recent" class="abd-panel__title">{{ 'Recently updated'|t }}</h2>
+      {% if recent %}
+        <ul class="abd-recent">
+          {% for item in recent %}
+            <li>
+              <a href="{{ item.edit }}" data-aba-form="{{ item.key }}" data-aba-id="{{ item.id }}">
+                <span class="abd-recent__title">{{ item.title }}</span>
+                <span class="abd-recent__meta">
+                  <span class="abd-tag">{{ item.type }}</span>
+                  {% if not item.published %}<span class="abd-tag abd-tag--muted">{{ 'Unpublished'|t }}</span>{% endif %}
+                  <span>{{ '@time ago'|t({'@time': item.ago}) }}</span>
+                </span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="abd-empty">{{ 'Nothing yet.'|t }}</p>
+      {% endif %}
+    </section>
+
+    <aside class="abd-panel abd-panel--tips" aria-labelledby="abd-tips">
+      <h2 id="abd-tips" class="abd-panel__title">{{ 'Good to know'|t }}</h2>
+      <ul class="abd-tips">
+        <li>{{ languages_tip }}</li>
+        <li>{{ 'Hide without deleting: untick <strong>Published</strong>.'|t }}</li>
+        <li>{{ 'Images: upload JPG, PNG or WebP. Wide stone textures work best for products.'|t }}</li>
+      </ul>
+    </aside>
+  </div>
+</div>

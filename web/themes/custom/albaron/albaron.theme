@@ -12,6 +12,31 @@ function albaron_preprocess_html(array &$variables): void {
   // Expose language direction helper class on the body.
   $language = \Drupal::languageManager()->getCurrentLanguage();
   $variables['attributes']['class'][] = 'lang-' . $language->getId();
+
+  // No admin toolbar on the public site: drop its body classes / attributes.
+  $classes = $variables['attributes']['class'] ?? [];
+  if (is_array($classes)) {
+    $variables['attributes']['class'] = array_values(array_filter($classes, static fn ($c) => !preg_match('/^(toolbar|gin--|user-logged-in$)/', (string) $c)));
+  }
+  foreach (array_keys($variables['attributes'] instanceof \Drupal\Core\Template\Attribute ? $variables['attributes']->toArray() : $variables['attributes']) as $key) {
+    if (str_starts_with($key, 'data-gin')) {
+      unset($variables['attributes'][$key]);
+    }
+  }
+  unset($variables['page_top']['toolbar'], $variables['page_top']['navigation'], $variables['page_top']['top_bar']);
+}
+
+/**
+ * Implements hook_preprocess().
+ *
+ * No contextual (pencil) edit links on the public site; editing happens in
+ * the admin dashboard only.
+ */
+function albaron_preprocess(array &$variables, string $hook): void {
+  unset($variables['title_suffix']['contextual_links']);
+  if (isset($variables['attributes']['class']) && is_array($variables['attributes']['class'])) {
+    $variables['attributes']['class'] = array_values(array_diff($variables['attributes']['class'], ['contextual-region']));
+  }
 }
 
 /**
@@ -19,6 +44,38 @@ function albaron_preprocess_html(array &$variables): void {
  */
 function albaron_preprocess_page(array &$variables): void {
   $variables['site_name'] = \Drupal::config('system.site')->get('name');
+  $variables += _albaron_catalogue();
+
+  // Login / password pages: the site stays as-is, the form sits in a card.
+  $route = \Drupal::routeMatch()->getRouteName();
+  if (in_array($route, ['user.login', 'user.pass', 'user.reset', 'user.reset.form'], TRUE)) {
+    $is_login = $route === 'user.login';
+    $variables['auth_card'] = [
+      'is_login' => $is_login,
+      'title' => $is_login ? t('Sign in') : t('Reset your password'),
+      'lead' => $is_login ? t('Manage products, news, projects and exhibitions.') : t('Enter your username or email and we will send you a reset link.'),
+      'alt_url' => \Drupal\Core\Url::fromRoute($is_login ? 'user.pass' : 'user.login')->toString(),
+      'alt_label' => $is_login ? t('Forgot your password?') : t('Back to sign in'),
+    ];
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for albaron-home.html.twig.
+ */
+function albaron_preprocess_albaron_home(array &$variables): void {
+  $variables += _albaron_catalogue();
+}
+
+/**
+ * Public URL of the downloadable catalogue PDF (cache-busted by file time).
+ */
+function _albaron_catalogue(): array {
+  $uri = 'public://catalogue/al-baron-stone-catalogue.pdf';
+  $path = \Drupal::service('file_system')->realpath($uri);
+  return [
+    'catalogue_url' => \Drupal::service('file_url_generator')->generateString($uri) . ($path && is_file($path) ? '?v=' . filemtime($path) : ''),
+  ];
 }
 
 /**
@@ -30,6 +87,103 @@ function albaron_preprocess_node(array &$variables): void {
   if ($node->bundle() === 'product') {
     $variables['attributes']['class'][] = 'product-node';
   }
+  if ($node->bundle() === 'page' && $node->hasField('field_images') && $variables['view_mode'] === 'full') {
+    $variables['certificates'] = _albaron_framed_images($node, $variables);
+  }
+  if (_albaron_is_about_page($node) && $variables['view_mode'] === 'full') {
+    $variables['exhibitions'] = _albaron_exhibitions($variables);
+    $variables['quarry_photos'] = _albaron_folder_photos('images/about/quarries');
+  }
+}
+
+/**
+ * Whether the node is the About Us page (its id is stored by the setup script).
+ */
+function _albaron_is_about_page(\Drupal\node\NodeInterface $node): bool {
+  return $node->bundle() === 'page' && (int) $node->id() === (int) \Drupal::state()->get('albaron.about_nid');
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for node templates.
+ */
+function albaron_theme_suggestions_node_alter(array &$suggestions, array $variables): void {
+  $node = $variables['elements']['#node'];
+  if (_albaron_is_about_page($node) && $variables['elements']['#view_mode'] === 'full') {
+    $suggestions[] = 'node__page__about';
+  }
+}
+
+/**
+ * Every photo in a theme sub-folder (sorted by file name), for templates.
+ */
+function _albaron_folder_photos(string $relative): array {
+  $dir = \Drupal::service('extension.list.theme')->getPath('albaron') . '/' . $relative;
+  $files = glob(DRUPAL_ROOT . "/$dir/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}", GLOB_BRACE) ?: [];
+  sort($files);
+  $photos = [];
+  foreach ($files as $file) {
+    if ($photo = \Drupal\albaron_core\ProductHelper::folderImage($dir, pathinfo($file, PATHINFO_FILENAME))) {
+      $photos[] = $photo;
+    }
+  }
+  return $photos;
+}
+
+/**
+ * Exhibitions (Exhibition content) and their stand photos, in order.
+ */
+function _albaron_exhibitions(array &$variables): array {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $repository = \Drupal::service('entity.repository');
+  $ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'exhibition')->condition('status', 1)->sort('field_catalog_order')->sort('title')->execute();
+  // Cache tags set in preprocess only bubble through a rendered child.
+  $variables['content']['#cache']['tags'][] = 'node_list:exhibition';
+  $items = [];
+  $photos = [];
+  foreach ($storage->loadMultiple($ids) as $node) {
+    $node = $repository->getTranslationFromContext($node);
+    $items[] = ['name' => $node->label(), 'place' => $node->get('field_location')->value];
+    $photos = array_merge($photos, \Drupal\albaron_core\ProductHelper::fieldImages($node, 'field_photos', $node->label()));
+  }
+  $variables['exhibition_photos'] = $photos;
+  return $items;
+}
+
+/**
+ * Build the framed-gallery items (e.g. certificates) for a page node.
+ */
+function _albaron_framed_images(\Drupal\node\NodeInterface $node, array &$variables): array {
+  $styles = \Drupal::entityTypeManager()->getStorage('image_style')->loadMultiple(['certificate', 'certificate_full']);
+  if (count($styles) < 2) {
+    return [];
+  }
+  $repository = \Drupal::service('entity.repository');
+  $url_generator = \Drupal::service('file_url_generator');
+  $cache = \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($variables);
+  $items = [];
+  foreach ($node->get('field_images')->referencedEntities() as $media) {
+    $media = $repository->getTranslationFromContext($media);
+    $cache->addCacheableDependency($media);
+    $image = $media->get('field_media_image')->first();
+    $file = $image?->entity;
+    if (!$file) {
+      continue;
+    }
+    $uri = $file->getFileUri();
+    $dimensions = ['width' => $image->width, 'height' => $image->height];
+    $styles['certificate']->transformDimensions($dimensions, $uri);
+    $items[] = [
+      'src' => $url_generator->transformRelative($styles['certificate']->buildUrl($uri)),
+      'large' => $url_generator->transformRelative($styles['certificate_full']->buildUrl($uri)),
+      'width' => $dimensions['width'],
+      'height' => $dimensions['height'],
+      'alt' => $image->alt ?: $media->label(),
+      'issuer' => $image->title ?? '',
+      'landscape' => $image->width > $image->height,
+    ];
+  }
+  $cache->applyTo($variables);
+  return $items;
 }
 
 /**
@@ -69,4 +223,26 @@ function albaron_preprocess_breadcrumb(array &$variables): void {
   }
 
   $variables['#cache']['contexts'][] = 'url';
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ *
+ * The public site never loads admin toolbar / Gin assets (themes run after
+ * modules, so this strips what gin_toolbar and toolbar attach).
+ */
+function albaron_page_attachments_alter(array &$attachments): void {
+  if (!empty($attachments['#attached']['library'])) {
+    $attachments['#attached']['library'] = array_values(array_filter(
+      $attachments['#attached']['library'],
+      static fn (string $library) => !preg_match('#^(gin|gin_toolbar|toolbar|contextual|navigation)/#', $library),
+    ));
+  }
+  if (!empty($attachments['#attached']['html_head'])) {
+    $attachments['#attached']['html_head'] = array_values(array_filter(
+      $attachments['#attached']['html_head'],
+      static fn (array $item) => !str_starts_with((string) ($item[1] ?? ''), 'gin'),
+    ));
+  }
+  unset($attachments['#attached']['drupalSettings']['gin']);
 }

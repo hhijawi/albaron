@@ -24,7 +24,6 @@ print "Front page set to /home\n";
 $blocks = [
   'albaron_content' => ['plugin' => 'system_main_block', 'region' => 'content', 'weight' => 0],
   'albaron_messages' => ['plugin' => 'system_messages_block', 'region' => 'highlighted', 'weight' => -10],
-  'albaron_local_tasks' => ['plugin' => 'local_tasks_block', 'region' => 'content_top', 'weight' => -10],
 ];
 foreach ($blocks as $id => $def) {
   if (!Block::load($id)) {

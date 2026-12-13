@@ -16,12 +16,19 @@
       <ul class="primary-nav__submenu">
     {% endif %}
     {% for item in items %}
-      <li{{ item.attributes }}>
-        {{ link(item.title, item.url, { 'class': item.in_active_trail ? 'is-active' : '' }) }}
-        {% if item.below %}
+      {% if item.below %}
+        <li{{ item.attributes.addClass('primary-nav__item--parent') }}>
+          <button type="button" class="primary-nav__toggle{{ item.in_active_trail ? ' is-active' }}" aria-expanded="false">
+            <span>{{ item.title }}</span>
+            <svg class="primary-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
-        {% endif %}
-      </li>
+        </li>
+      {% else %}
+        <li{{ item.attributes }}>
+          {{ link(item.title, item.url, { 'class': item.in_active_trail ? 'is-active' : '' }) }}
+        </li>
+      {% endif %}
     {% endfor %}
     </ul>
   {% endif %}

@@ -1,0 +1,12 @@
+global:
+  version: 1.0.0
+  css:
+    base:
+      'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap': { type: external, minified: true }
+    theme:
+      css/admin.css: {}
+  js:
+    js/admin.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once

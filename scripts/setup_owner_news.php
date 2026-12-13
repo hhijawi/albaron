@@ -41,12 +41,12 @@ $exhibitions = [
     'The Big 5 exhibition in Dubai, United Arab Emirates', 'معرض الخمس الكبار في دبي، الإمارات العربية المتحدة'],
   ['Al-Baron at the Baghdad International Fair', 'البارون في معرض بغداد الدولي',
     'the Baghdad International Fair in Iraq', 'معرض بغداد الدولي في العراق'],
-  ['Al-Baron at the Jordan Construction Exhibition', 'البارون في معرض الأردن للبناء',
-    'the Jordan Construction Exhibition', 'معرض الأردن للبناء'],
+  ['Al-Baron at the Jordan Build Exhibition', 'البارون في معرض الأردن للبناء',
+    'the Jordan Build Exhibition', 'معرض الأردن للبناء'],
   ['Al-Baron at the Izmir Stone & Marble Fair — Türkiye', 'البارون في معرض إزمير للحجر والرخام – تركيا',
     'the Izmir Stone &amp; Marble Fair in Türkiye', 'معرض إزمير للحجر والرخام في تركيا'],
-  ['Al-Baron at the Verona Fair — Italy', 'البارون في معرض فيرونا – إيطاليا',
-    'the Verona fair in Italy', 'معرض فيرونا في إيطاليا'],
+  ['Al-Baron at the Verona Exhibition — Italy', 'البارون في معرض فيرونا – إيطاليا',
+    'the Verona Exhibition in Italy', 'معرض فيرونا في إيطاليا'],
 ];
 
 // Owner's shared paragraphs, reused in every article.

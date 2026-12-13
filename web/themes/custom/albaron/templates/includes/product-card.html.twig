@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * Catalogue product card: stone texture with the product name on a dark band.
+ * Variables: p (ProductHelper::card()), delay (reveal stagger).
+ */
+#}
+<a href="{{ p.url }}" class="pcard" data-reveal data-reveal-delay="{{ delay }}">
+  <span class="pcard__stone">
+    {% if p.image %}
+      <img src="{{ p.image.card ?? p.image.src }}" alt="" loading="lazy">
+    {% else %}
+      <span class="pcard__placeholder" aria-hidden="true">{{ p.title }}</span>
+    {% endif %}
+  </span>
+  <span class="pcard__band">
+    <span class="pcard__name">{{ p.title }}</span>
+    {% if p.uses %}
+      <span class="pcard__uses" aria-hidden="true">
+        {% for use in p.uses %}{% include '@albaron/includes/use-icon.html.twig' with { use: use } only %}{% endfor %}
+      </span>
+    {% endif %}
+    <span class="pcard__more">{{ 'View specifications'|t }} <span class="pcard__arrow" aria-hidden="true">→</span></span>
+  </span>
+</a>

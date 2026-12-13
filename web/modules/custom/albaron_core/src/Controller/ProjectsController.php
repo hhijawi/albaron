@@ -7,7 +7,7 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Controller\ControllerBase;
 
 /**
- * Projects listing controller — completed project case studies.
+ * Projects page: a photo gallery of projects built with Al-Baron stone.
  */
 class ProjectsController extends ControllerBase {
 
@@ -22,25 +22,19 @@ class ProjectsController extends ControllerBase {
       ->accessCheck(TRUE)
       ->condition('type', 'project')
       ->condition('status', 1)
-      ->sort('field_year', 'DESC')
-      ->sort('created', 'DESC')
+      ->sort('created', 'ASC')
+      ->sort('nid', 'ASC')
       ->execute();
 
+    // Photos only: the owner supplied project images without names.
     $items = [];
     foreach ($storage->loadMultiple($ids) as $node) {
-      if (!$node instanceof \Drupal\node\NodeInterface) {
-        continue;
+      foreach ($node->get('field_images')->referencedEntities() as $media) {
+        $image = $media->hasField('field_media_image') ? ProductHelper::fieldImage($media->get('field_media_image')->first(), (string) $this->t('Al-Baron stone project')) : NULL;
+        if ($image) {
+          $items[] = ['src' => $image['card'], 'large' => $image['large'], 'alt' => $image['alt'], 'width' => $image['width'], 'height' => $image['height']];
+        }
       }
-      $node = $repository->getTranslationFromContext($node);
-      $items[] = [
-        'title' => $node->label(),
-        'url' => $node->toUrl()->toString(),
-        'summary' => ProductHelper::scalar($node, 'field_summary'),
-        'location' => ProductHelper::scalar($node, 'field_location'),
-        'year' => ProductHelper::scalar($node, 'field_year'),
-        'stones' => ProductHelper::terms($node, 'field_stone_used'),
-        'image' => ProductHelper::images($node, 'product_card')[0] ?? NULL,
-      ];
     }
 
     $build = [
@@ -49,7 +43,7 @@ class ProjectsController extends ControllerBase {
     ];
 
     $cache = new CacheableMetadata();
-    $cache->addCacheTags(['node_list:project']);
+    $cache->addCacheTags(['node_list:project', 'media_list']);
     $cache->addCacheContexts(['languages:language_content']);
     $cache->applyTo($build);
 

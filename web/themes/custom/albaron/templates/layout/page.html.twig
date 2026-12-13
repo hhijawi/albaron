@@ -13,13 +13,13 @@
         <div class="header-utility">
           <div class="lang-switcher">{{ drupal_block('language_block:language_interface', wrapper=false) }}</div>
           <div class="social social--header" aria-label="{{ 'Social media'|t }}">
-            <a href="https://www.facebook.com/ALBARONCOM/" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+            <a href="https://www.facebook.com/ALBARONCOM" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9c0-.6.4-1 1-1z"/></svg>
             </a>
-            <a href="https://www.instagram.com/albaron.stone/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+            <a href="https://www.instagram.com/albaron.stone" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             </a>
-            <a href="https://wa.me/972566777776" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener">
+            <a href="https://wa.me/972599999313" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>
             </a>
           </div>
@@ -36,13 +36,13 @@
         <nav id="primary-navigation" class="primary-nav" role="navigation" aria-label="{{ 'Primary'|t }}">
           {{ drupal_menu('main') }}
           <div class="social social--drawer" aria-label="{{ 'Social media'|t }}">
-            <a href="https://www.facebook.com/ALBARONCOM/" aria-label="Facebook" target="_blank" rel="noopener">
+            <a href="https://www.facebook.com/ALBARONCOM" aria-label="Facebook" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9c0-.6.4-1 1-1z"/></svg>
             </a>
-            <a href="https://www.instagram.com/albaron.stone/" aria-label="Instagram" target="_blank" rel="noopener">
+            <a href="https://www.instagram.com/albaron.stone" aria-label="Instagram" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             </a>
-            <a href="https://wa.me/972566777776" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <a href="https://wa.me/972599999313" aria-label="WhatsApp" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>
             </a>
           </div>
@@ -75,15 +75,32 @@
   {% endif %}
 
   <main role="main" id="main-content">
-    {% if page.highlighted %}
+    {% if page.highlighted and not auth_card %}
       <div class="container">{{ page.highlighted }}</div>
     {% endif %}
 
-    {% if page.content_top %}{{ page.content_top }}{% endif %}
+    {% if auth_card %}
+      <section class="auth">
+        <div class="auth__glow" aria-hidden="true"></div>
+        <div class="auth__card">
+          <span class="auth__crest" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/></svg>
+          </span>
+          <span class="auth__eyebrow">{{ 'Al-Baron Stone & Marble'|t }}</span>
+          <h1 class="auth__title">{{ auth_card.title }}</h1>
+          <p class="auth__lead">{{ auth_card.lead }}</p>
+          <div class="auth__messages">{{ drupal_messages() }}</div>
+          <div class="auth__form">{{ page.content }}</div>
+          <a class="auth__alt" href="{{ auth_card.alt_url }}">{{ auth_card.alt_label }}</a>
+        </div>
+      </section>
+    {% else %}
+      {% if page.content_top %}{{ page.content_top }}{% endif %}
 
-    {{ page.content }}
+      {{ page.content }}
 
-    {% if page.content_bottom %}{{ page.content_bottom }}{% endif %}
+      {% if page.content_bottom %}{{ page.content_bottom }}{% endif %}
+    {% endif %}
   </main>
 
   <footer class="site-footer" role="contentinfo">
@@ -96,16 +113,16 @@
             <span class="site-branding__name">AL&#8209;<b>BARON</b></span>
           </a>
           <p style="margin-top:1.2rem;max-width:34ch;">
-            {{ 'Premium Palestinian natural stone & marble from Bethlehem — quarried, crafted and delivered for export projects worldwide.'|t }}
+            {{ 'Premium Palestinian natural stone & marble from Bethlehem — quarried, crafted and delivered for projects locally and worldwide.'|t }}
           </p>
           <div class="social" aria-label="{{ 'Social media'|t }}">
-            <a href="https://www.facebook.com/ALBARONCOM/" aria-label="Facebook" target="_blank" rel="noopener">
+            <a href="https://www.facebook.com/ALBARONCOM" aria-label="Facebook" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9c0-.6.4-1 1-1z"/></svg>
             </a>
-            <a href="https://www.instagram.com/albaron.stone/" aria-label="Instagram" target="_blank" rel="noopener">
+            <a href="https://www.instagram.com/albaron.stone" aria-label="Instagram" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             </a>
-            <a href="https://wa.me/972566777776" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <a href="https://wa.me/972599999313" aria-label="WhatsApp" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>
             </a>
           </div>
@@ -120,10 +137,10 @@
           <div class="footer-heading">{{ 'Contact'|t }}</div>
           <ul class="footer-menu">
             <li>{{ 'Main Street, Marah Rabah, Bethlehem, Palestine'|t }}</li>
-            <li>{{ 'Phone'|t }}: <a href="tel:+970594499995" dir="ltr">+970 594 499 995</a></li>
-            <li>{{ 'WhatsApp'|t }}: <a href="https://wa.me/972566777776" dir="ltr">+972 56-677-7776</a></li>
-            <li><a href="mailto:albaronstone@gmail.com" dir="ltr">albaronstone@gmail.com</a></li>
-            <li><a href="https://albaronstone.com" dir="ltr">albaronstone.com</a></li>
+            <li>{{ 'WhatsApp'|t }}: <a href="https://wa.me/972599999313" dir="ltr">+972 59 999 9313</a> · <a href="https://wa.me/16124714407" dir="ltr">+1 (612) 471-4407</a></li>
+            <li>{{ 'Mobile'|t }}: <a href="tel:+972566777776" dir="ltr">+972 56 677 7776</a></li>
+            <li><a href="mailto:info@albaron.ps" dir="ltr">info@albaron.ps</a></li>
+            <li><a href="https://www.albaron.ps" dir="ltr">www.albaron.ps</a></li>
             <li>@Albaron.stone</li>
           </ul>
         </div>
@@ -131,7 +148,7 @@
         <div>
           <div class="footer-heading">{{ 'Get the Catalogue'|t }}</div>
           <p style="font-size:.9rem;">{{ 'Download our full bilingual stone & marble catalogue.'|t }}</p>
-          <a href="#" class="btn btn--ghost btn--sm">{{ 'Download PDF'|t }}</a>
+          <a href="{{ catalogue_url }}" class="btn btn--ghost btn--sm" download="Al-Baron-Stone-Catalogue.pdf" type="application/pdf">{{ 'Download PDF'|t }}</a>
         </div>
 
       </div>

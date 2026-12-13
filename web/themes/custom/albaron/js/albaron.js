@@ -229,6 +229,56 @@
     },
   };
 
+  /** Main menu dropdowns (click/keyboard; hover is handled in CSS). */
+  Drupal.behaviors.albaronNavDropdown = {
+    attach(context) {
+      const toggles = once('albaron-nav-dropdown', '.site-header .primary-nav__toggle', context);
+      if (!toggles.length) {
+        return;
+      }
+      const desktop = window.matchMedia('(min-width: 1201px)');
+      const setOpen = (toggle, open) => toggle.setAttribute('aria-expanded', String(open));
+      const closeAll = (except) =>
+        document.querySelectorAll('.site-header .primary-nav__toggle').forEach((t) => {
+          if (t !== except) {
+            setOpen(t, false);
+          }
+        });
+
+      toggles.forEach((toggle) => {
+        const item = toggle.closest('.primary-nav__item--parent');
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') !== 'true';
+          closeAll(toggle);
+          setOpen(toggle, open);
+        });
+        item.addEventListener('mouseleave', () => {
+          if (desktop.matches) {
+            setOpen(toggle, false);
+          }
+        });
+        item.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            event.stopPropagation();
+            setOpen(toggle, false);
+            toggle.focus();
+          }
+        });
+        item.addEventListener('focusout', (event) => {
+          if (desktop.matches && !item.contains(event.relatedTarget)) {
+            setOpen(toggle, false);
+          }
+        });
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.primary-nav__item--parent')) {
+          closeAll();
+        }
+      });
+    },
+  };
+
   Drupal.behaviors.albaronHeroGallery = {
     attach(context) {
       once('albaron-hero', '[data-hero-gallery]', context).forEach((hero) => {
@@ -254,7 +304,9 @@
           if (currentRequest !== request || !hero.isConnected) {
             return;
           }
+          slides.forEach((slide) => slide.classList.remove('is-leaving'));
           slides[index].classList.remove('is-active');
+          slides[index].classList.add('is-leaving');
           index = next;
           slides[index].classList.add('is-active');
           counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
@@ -351,6 +403,42 @@
     },
   };
 
+  /** Certificate frames: 3D tilt + light reflection; open with keyboard. */
+  Drupal.behaviors.albaronCertificates = {
+    attach(context) {
+      const frames = once('albaron-cert', '.cert__frame', context);
+      if (!frames.length) {
+        return;
+      }
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      frames.forEach((frame) => {
+        const img = frame.querySelector('img');
+        // Clicks on the image itself are handled by the lightbox behaviour.
+        frame.addEventListener('click', (event) => {
+          if (img && event.target !== img) {
+            img.click();
+          }
+        });
+        frame.addEventListener('pointermove', (event) => {
+          if (reduced.matches || !finePointer.matches) {
+            return;
+          }
+          const rect = frame.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          frame.style.setProperty('--ry', `${(x - 0.5) * 14}deg`);
+          frame.style.setProperty('--rx', `${(0.5 - y) * 12}deg`);
+          frame.style.setProperty('--mx', `${x * 100}%`);
+          frame.style.setProperty('--my', `${y * 100}%`);
+        });
+        frame.addEventListener('pointerleave', () => {
+          ['--rx', '--ry', '--mx', '--my'].forEach((prop) => frame.style.removeProperty(prop));
+        });
+      });
+    },
+  };
+
   /** Animated count-up for the stat numbers when they scroll into view. */
   Drupal.behaviors.albaronCounters = {
     attach(context) {
@@ -404,158 +492,118 @@
     },
   };
 
-  /** AJAX product filtering: swap results without a full page reload. */
-  Drupal.behaviors.albaronProductFilter = {
+  /** Products category tabs: animated scroll, scroll-spy, sliding indicator. */
+  Drupal.behaviors.albaronCategoryTabs = {
     attach(context) {
-      once('albaron-pfilter', '[data-products-app]', context).forEach((app) => {
-        const toAjaxPath = (pathname) => pathname.replace(/\/products$/, '/products-ajax');
-        // Authoritative client state (kept in sync as the user clicks), so rapid
-        // multi-selects never read a stale server-rendered link.
-        let currentSearch = window.location.search;
-        let reqId = 0;
-        // Mobile filter drawer state — persists across AJAX fragment swaps.
-        let filtersOpen = false;
-        const mobileFilters = window.matchMedia('(max-width: 900px)');
-        let scrollLocked = false;
-        let pageScrollTop = 0;
+      once('albaron-cat-tabs', '[data-cat-tabs]', context).forEach((nav) => {
+        const track = nav.querySelector('.cat-tabs__track');
+        const indicator = nav.querySelector('.cat-tabs__indicator');
+        const tabs = [...nav.querySelectorAll('.cat-tabs__tab')];
+        const sections = tabs.map((tab) => document.querySelector(tab.getAttribute('href')));
+        const header = document.querySelector('.site-header');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let active = -1;
+        let lockUntil = 0;
 
-        const syncFiltersOpen = () => {
-          const shouldLock = filtersOpen && mobileFilters.matches;
-          if (shouldLock !== scrollLocked) {
-            if (shouldLock) {
-              pageScrollTop = window.scrollY;
-              document.body.style.setProperty('--filter-scroll-top', `-${pageScrollTop}px`);
-            }
-            document.documentElement.classList.toggle('filters-scroll-locked', shouldLock);
-            scrollLocked = shouldLock;
-            if (!shouldLock) {
-              document.body.style.removeProperty('--filter-scroll-top');
-              window.scrollTo({ top: pageScrollTop, behavior: 'instant' });
-            }
-          }
-          app.classList.toggle('filters-open', filtersOpen);
-          const tgl = app.querySelector('.filters-toggle');
-          if (tgl) {
-            tgl.setAttribute('aria-expanded', filtersOpen ? 'true' : 'false');
-          }
+        // Tabs stick right under the (sticky) site header.
+        const offsets = () => {
+          const headerH = header && getComputedStyle(header).position !== 'static' ? header.offsetHeight : 0;
+          document.documentElement.style.setProperty('--cat-tabs-top', `${headerH}px`);
+          // Sections start flush against the bottom edge of the tab bar.
+          const offset = headerH + nav.offsetHeight - 1;
+          document.documentElement.style.setProperty('--cat-offset', `${offset}px`);
+          return offset;
         };
 
-        const onFilterViewportChange = () => {
-          if (!mobileFilters.matches) {
-            filtersOpen = false;
+        const moveIndicator = () => {
+          const tab = tabs[active];
+          if (!tab || !indicator) {
+            return;
           }
-          syncFiltersOpen();
+          indicator.style.setProperty('--ind-w', `${tab.offsetWidth}px`);
+          indicator.style.setProperty('--ind-x', `${tab.offsetLeft}px`);
         };
-        if (typeof mobileFilters.addEventListener === 'function') {
-          mobileFilters.addEventListener('change', onFilterViewportChange);
-        } else {
-          mobileFilters.addListener(onFilterViewportChange);
+
+        const setActive = (index) => {
+          if (index === active || index < 0) {
+            return;
+          }
+          active = index;
+          tabs.forEach((tab, i) => {
+            tab.classList.toggle('is-active', i === index);
+            if (i === index) {
+              tab.setAttribute('aria-current', 'true');
+            } else {
+              tab.removeAttribute('aria-current');
+            }
+          });
+          moveIndicator();
+          // Keep the active tab visible when the bar scrolls sideways (mobile).
+          const tab = tabs[index];
+          const left = tab.offsetLeft - (track.clientWidth - tab.offsetWidth) / 2;
+          track.scrollTo({ left, behavior: reduced.matches ? 'auto' : 'smooth' });
+        };
+
+        const spy = () => {
+          if (Date.now() < lockUntil) {
+            return;
+          }
+          const line = offsets() + 24;
+          let index = 0;
+          sections.forEach((section, i) => {
+            if (section && section.getBoundingClientRect().top <= line) {
+              index = i;
+            }
+          });
+          // At the very bottom the last section may never reach the line.
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            index = sections.length - 1;
+          }
+          setActive(index);
+        };
+
+        tabs.forEach((tab, i) => {
+          tab.addEventListener('click', (event) => {
+            const section = sections[i];
+            if (!section) {
+              return;
+            }
+            event.preventDefault();
+            const top = section.getBoundingClientRect().top + window.scrollY - offsets();
+            // Don't let the spy fight the animated scroll.
+            lockUntil = Date.now() + (reduced.matches ? 50 : 900);
+            setActive(i);
+            window.scrollTo({ top, behavior: reduced.matches ? 'auto' : 'smooth' });
+            history.replaceState(null, '', tab.getAttribute('href'));
+            section.classList.remove('cat-target-flash');
+            void section.offsetWidth;
+            section.classList.add('cat-target-flash');
+            window.setTimeout(() => section.classList.remove('cat-target-flash'), 1500);
+          });
+        });
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.setTimeout(() => {
+              ticking = false;
+              spy();
+            }, 50);
+          }
+        }, { passive: true });
+        window.addEventListener('resize', () => {
+          offsets();
+          moveIndicator();
+        });
+
+        offsets();
+        setActive(0);
+        spy();
+        // Fonts can change tab widths after load.
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(moveIndicator);
         }
-
-        const apply = (search, push) => {
-          currentSearch = search;
-          const pathname = window.location.pathname;
-          const niceUrl = pathname + search;
-          const fetchUrl = toAjaxPath(pathname) + search;
-          const myReq = ++reqId;
-          app.classList.add('is-loading');
-          fetch(fetchUrl, {
-            headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            credentials: 'same-origin',
-          })
-            .then((r) => (r.ok ? r.text() : Promise.reject(r)))
-            .then((html) => {
-              if (myReq !== reqId) {
-                return; // A newer request superseded this one.
-              }
-              const filterScrollTop = app.querySelector('.filters')?.scrollTop || 0;
-              app.innerHTML = html;
-              app.classList.remove('is-loading');
-              syncFiltersOpen();
-              if (filtersOpen) {
-                app.querySelector('.filters').scrollTop = filterScrollTop;
-              }
-              if (push) {
-                window.history.pushState({ albaron: true }, '', niceUrl);
-              }
-              Drupal.attachBehaviors(app);
-              // Only scroll to results when the drawer is closed (desktop or
-              // after the user dismisses it) to avoid jumping while filtering.
-              if (!filtersOpen && window.innerWidth < 900) {
-                app.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
-            })
-            .catch(() => {
-              if (myReq === reqId) {
-                window.location.href = pathname + search;
-              }
-            });
-        };
-
-        // Toggle a term id within a facet against the current client state.
-        const toggle = (facet, tid) => {
-          const params = new URLSearchParams(currentSearch);
-          const set = (params.get(facet) || '').split(',').filter(Boolean);
-          const i = set.indexOf(tid);
-          if (i >= 0) {
-            set.splice(i, 1);
-          } else {
-            set.push(tid);
-          }
-          if (set.length) {
-            params.set(facet, set.join(','));
-          } else {
-            params.delete(facet);
-          }
-          const qs = params.toString();
-          return qs ? `?${qs}` : '';
-        };
-
-        app.addEventListener('click', (e) => {
-          // Mobile filter drawer open/close.
-          if (e.target.closest('.filters-toggle')) {
-            e.preventDefault();
-            filtersOpen = true;
-            syncFiltersOpen();
-            return;
-          }
-          if (e.target.closest('.filters__close') || e.target.closest('.filters-backdrop')) {
-            e.preventDefault();
-            filtersOpen = false;
-            syncFiltersOpen();
-            return;
-          }
-
-          const link = e.target.closest('a.js-filter');
-          if (!link || !app.contains(link)) {
-            return;
-          }
-          e.preventDefault();
-          const facet = link.getAttribute('data-facet');
-          const tid = link.getAttribute('data-tid');
-          let search;
-          if (facet && tid) {
-            search = toggle(facet, tid);
-          } else {
-            // Reset / clear-all links: take the search straight from the href.
-            search = new URL(link.href, window.location.origin).search;
-          }
-          apply(search, true);
-        });
-
-        // Close the drawer with Escape.
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && filtersOpen) {
-            filtersOpen = false;
-            syncFiltersOpen();
-          }
-        });
-
-        window.addEventListener('popstate', () => {
-          if (document.body.contains(app)) {
-            apply(window.location.search, false);
-          }
-        });
       });
     },
   };

@@ -1,0 +1,58 @@
+{#
+/**
+ * @file
+ * Custom list page for one content type (cards, search, add / edit / delete).
+ */
+#}
+<div class="abl-list" data-aba-list="{{ type_key }}">
+  <div class="abl-list__bar">
+    <div class="abl-list__search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="{{ 'Search…'|t }}" aria-label="{{ 'Search'|t }}" data-aba-search>
+    </div>
+    <span class="abl-list__count"><b data-aba-count>{{ items|length }}</b> {{ plural }}</span>
+    {% if can_add %}
+      <button type="button" class="abd-btn abd-btn--gold" data-aba-form="{{ type_key }}" data-aba-id="new"><span aria-hidden="true">+</span> {{ 'Add'|t }} {{ label }}</button>
+    {% endif %}
+  </div>
+
+  {% if items %}
+    <ul class="abl-grid">
+      {% for item in items %}
+        <li class="abl-item{{ not item.published ? ' is-draft' }}" data-aba-search-text="{{ item.title|lower }} {{ item.subtitle|lower }}">
+          <button type="button" class="abl-item__thumb" data-aba-form="{{ type_key }}" data-aba-id="{{ item.id }}" aria-label="{{ 'Edit'|t }}: {{ item.title }}"{{ not item.can_edit ? ' disabled' }}>
+            {% if item.thumb %}<img src="{{ item.thumb }}" alt="" loading="lazy">{% else %}<span class="abl-item__placeholder">{{ item.title|slice(0, 1) }}</span>{% endif %}
+            {% if not item.published %}<span class="abl-item__badge">{{ 'Hidden'|t }}</span>{% endif %}
+          </button>
+          <div class="abl-item__body">
+            <h2 class="abl-item__title">{{ item.title }}</h2>
+            {% if item.subtitle %}<p class="abl-item__sub">{{ item.subtitle }}</p>{% endif %}
+          </div>
+          <div class="abl-item__actions">
+            {% if item.can_edit %}
+              <button type="button" class="abl-act abl-act--edit" data-aba-form="{{ type_key }}" data-aba-id="{{ item.id }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg>{{ 'Edit'|t }}
+              </button>
+            {% endif %}
+            {% if item.view %}
+              <a class="abl-act" href="{{ item.view }}" target="_blank" rel="noopener" title="{{ 'View on website'|t }}" aria-label="{{ 'View on website'|t }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </a>
+            {% endif %}
+            {% if item.can_delete %}
+              <button type="button" class="abl-act abl-act--danger" data-aba-delete="{{ type_key }}" data-aba-id="{{ item.id }}" data-aba-name="{{ item.title }}" title="{{ 'Delete'|t }}" aria-label="{{ 'Delete'|t }}: {{ item.title }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>
+              </button>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="abl-empty" data-aba-noresults hidden>{{ 'No matches.'|t }}</p>
+  {% else %}
+    <div class="abl-empty-state">
+      <p>{{ 'Nothing here yet.'|t }}</p>
+      {% if can_add %}<button type="button" class="abd-btn abd-btn--gold" data-aba-form="{{ type_key }}" data-aba-id="new">+ {{ 'Add'|t }} {{ label }}</button>{% endif %}
+    </div>
+  {% endif %}
+</div>

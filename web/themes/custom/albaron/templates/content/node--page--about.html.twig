@@ -1,0 +1,207 @@
+{#
+/**
+ * @file
+ * Al-Baron — About Us: Chairman's message, the factory, exhibitions.
+ *
+ * Copy comes from the owner's catalogue (Canva pages 2, 5 and 7); Arabic is in
+ * scripts/translations/albaron.ar.po.
+ */
+#}
+{% set img = '/' ~ directory ~ '/images/about/' %}
+<article{{ attributes.addClass('about') }}>
+  <section class="page-banner">
+    <div class="page-banner__media" aria-hidden="true">
+      <img src="{{ img }}factory-exterior.webp" alt="" width="1600" height="900" fetchpriority="high">
+    </div>
+    <div class="container container--wide">
+      <span class="eyebrow">{{ 'Est. 1985'|t }}</span>
+      <h1>{{ label }}</h1>
+    </div>
+  </section>
+
+  {% set body = content|render %}
+  {% if body|striptags|trim %}
+    <section class="section">
+      <div class="container container--narrow" style="margin-inline:auto;" data-reveal>{{ body }}</div>
+    </section>
+  {% endif %}
+
+  {# ---------------------------------------------------------------- #}
+  {# Chairman's message                                                #}
+  {# ---------------------------------------------------------------- #}
+  <section class="chairman" aria-labelledby="chairman-title">
+    <div class="container container--wide">
+      <div class="chairman__grid">
+        <figure class="chairman__portrait" data-reveal>
+          <div class="chairman__arch">
+            <img src="{{ img }}chairman.webp" alt="{{ 'Sameeh Mohammad Khalil Thawabteh'|t }} — {{ 'Chairman of the Board'|t }}" width="800" height="1200" loading="lazy">
+          </div>
+          <span class="chairman__seal" aria-hidden="true">
+            <span class="chairman__seal-year">1985</span>
+            <span class="chairman__seal-label">{{ 'Since'|t }}</span>
+          </span>
+        </figure>
+
+        <div class="chairman__body" data-reveal data-reveal-delay="1">
+          <span class="eyebrow">{{ 'Chairman’s Message'|t }}</span>
+          <h2 id="chairman-title">{{ 'A Family Legacy…'|t }} <em>{{ 'and an Industrial Vision for the Future'|t }}</em></h2>
+          <div class="chairman__text">
+            <p class="lead">{{ 'Founded in 1985, Al-Baron Company for Quarries and Crushers builds on a proud family heritage in the stone industry, transforming generations of expertise into an integrated industrial enterprise.'|t }}</p>
+            <p>{{ 'Starting with stone extraction, Al-Baron expanded into crushing facilities and advanced manufacturing plants, producing natural stone and marble in various types and finishes for local and international markets.'|t }}</p>
+            <p>{{ 'Combining family heritage with technological innovation, we invest in modern equipment and skilled professionals to maintain the highest standards of quality.'|t }}</p>
+            <p>{{ 'Today, our dedicated team of approximately 200 employees across production, administration, and sales drives our continued growth and strengthens our market presence.'|t }}</p>
+          </div>
+          <footer class="chairman__sign">
+            <span class="chairman__name">{{ 'Sameeh Mohammad Khalil Thawabteh'|t }}</span>
+            <span class="chairman__role">{{ 'Chairman of the Board'|t }}</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- #}
+  {# Our quarries                                                      #}
+  {# ---------------------------------------------------------------- #}
+  <section class="section section--panel quarries" aria-labelledby="quarries-title">
+    <div class="container container--wide">
+      <div class="quarries__grid">
+        <div data-reveal>
+          <span class="eyebrow">{{ 'From the Heart of the Quarry'|t }}</span>
+          <h2 id="quarries-title">{{ 'About Our Quarries'|t }}</h2>
+          <p class="lead">{{ 'Al-Baron’s quarries are where our story began, representing the roots of our business and the cornerstone of our success. The company owns more than 20 quarries across various locations, with an annual production of approximately 50,000 cubic metres of natural stone blocks.'|t }}</p>
+          <p class="quarries__text">{{ 'Our quarries offer a diverse range of stone colours, giving us a competitive advantage in ensuring colour consistency, supplying large quantities to our factories and customers, and maintaining competitive market prices.'|t }}</p>
+          <div class="quarries__stats">
+            <div class="stat">
+              <div class="stat__num">20+</div>
+              <div class="stat__label">{{ 'Quarries'|t }}</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">50,000</div>
+              <div class="stat__label">{{ 'm³ of stone blocks a year'|t }}</div>
+            </div>
+          </div>
+        </div>
+        <blockquote class="quarries__quote" data-reveal data-reveal-delay="1">
+          <p>{{ 'We do not simply sell stone. We offer a treasure of our land, and a living piece of our history.'|t }}</p>
+        </blockquote>
+      </div>
+      {% if quarry_photos %}
+        <div class="quarries__photos" data-lightbox>
+          {% for photo in quarry_photos %}
+            <figure class="factory__shot" data-reveal data-reveal-delay="{{ loop.index0 % 3 }}">
+              <img src="{{ photo.src }}" alt="{{ 'Al-Baron quarry'|t }}" loading="lazy">
+            </figure>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- #}
+  {# The factory                                                       #}
+  {# ---------------------------------------------------------------- #}
+  <section class="section factory" aria-labelledby="factory-title">
+    <div class="container container--wide">
+      <div class="factory__head">
+        <div data-reveal>
+          <span class="eyebrow">{{ 'Our Factory in Bethlehem'|t }}</span>
+          <h2 id="factory-title">{{ 'About the Factory'|t }}</h2>
+        </div>
+        <div class="factory__text" data-reveal data-reveal-delay="1">
+          <p class="lead">{{ 'Al-Baron Stone & Marble is a Palestinian company specialising in the extraction, processing and export of natural stone and marble, backed by more than 50 years of industrial expertise passed down through generations.'|t }}</p>
+          <p>{{ 'Located in Bethlehem, our factory spans over 20,000 square metres and supports more than 200 workers through direct and indirect employment, operating within an integrated manufacturing system equipped with modern production lines and advanced technologies.'|t }}</p>
+          <p>{{ 'The factory offers a diverse range of natural stones in various colours, sizes and finishes, providing architectural solutions for flooring, exterior façades and interior cladding to meet the demands of large-scale projects across local and international markets.'|t }}</p>
+        </div>
+      </div>
+
+      <div class="factory__mosaic" data-lightbox>
+        <figure class="factory__shot factory__shot--main" data-reveal>
+          <img src="{{ img }}factory-exterior.webp" alt="{{ 'Al-Baron factory exterior with solar roof'|t }}" width="1600" height="900" loading="lazy">
+        </figure>
+        <figure class="factory__shot" data-reveal data-reveal-delay="1">
+          <img src="{{ img }}factory-hall.webp" alt="{{ 'Inside the Al-Baron factory production hall'|t }}" width="1200" height="900" loading="lazy">
+        </figure>
+        <figure class="factory__shot" data-reveal data-reveal-delay="2">
+          <img src="{{ img }}factory-yard.webp" alt="{{ 'Al-Baron factory yard and loading gate'|t }}" width="1200" height="900" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="factory__stats" data-reveal>
+        <div class="stat">
+          <div class="stat__num">50+</div>
+          <div class="stat__label">{{ 'Years of expertise'|t }}</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">20,000+</div>
+          <div class="stat__label">{{ 'm² factory area'|t }}</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">200+</div>
+          <div class="stat__label">{{ 'Workers'|t }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- #}
+  {# Clean energy (catalogue p.4)                                      #}
+  {# ---------------------------------------------------------------- #}
+  <section class="section eco" aria-labelledby="eco-title">
+    <div class="container container--wide">
+      <div class="eco__head">
+        <div data-reveal>
+          <span class="eyebrow">{{ 'Clean Energy'|t }}</span>
+          <h2 id="eco-title">{{ 'Eco-Friendly Production'|t }}</h2>
+        </div>
+        <p class="eco__text" data-reveal data-reveal-delay="1">{{ 'Our production is powered by the sun. Solar panels cover the factory roof, turning Palestinian sunlight into clean electricity, reducing our carbon footprint and our reliance on conventional energy — a commitment to a cleaner future for the stone industry and for generations to come.'|t }}</p>
+      </div>
+
+      <div class="eco__mosaic" data-lightbox>
+        {% for i in 1..5 %}
+          <figure class="eco__shot{{ loop.first ? ' eco__shot--main' }}" data-reveal data-reveal-delay="{{ loop.index0 % 3 }}">
+            <img src="{{ img }}solar/solar-{{ i }}.webp" alt="{{ 'Solar panels on the Al-Baron factory roof'|t }}" width="{{ loop.first ? 640 : 480 }}" height="{{ loop.first ? 480 : 360 }}" loading="lazy">
+          </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- #}
+  {# Participating exhibitions                                         #}
+  {# ---------------------------------------------------------------- #}
+  <section class="section section--panel expos" aria-labelledby="expos-title">
+    <div class="container container--wide">
+      <div class="section-head section-head--center" data-reveal>
+        <span class="eyebrow">{{ 'A Presence Beyond Borders'|t }}</span>
+        <h2 id="expos-title">{{ 'Participating Exhibitions'|t }}</h2>
+        <p class="lead">{{ 'Al-Baron Stone & Marble strengthens its presence in regional and international markets by taking part in specialised trade exhibitions, meeting companies, suppliers and customers from around the world, widening the horizons of cooperation and opening new markets for Palestinian stone.'|t }}</p>
+      </div>
+
+      <h3 class="expos__subhead" data-reveal>{{ 'Our Main International Exhibitions'|t }}</h3>
+      <ol class="expos__route">
+        {% for expo in exhibitions %}
+          <li class="expos__stop" data-reveal data-reveal-delay="{{ loop.index0 % 3 }}">
+            <div class="expos__card">
+              <span class="expos__pin" aria-hidden="true"></span>
+              <span class="expos__place">{{ expo.place }}</span>
+              <span class="expos__name">{{ expo.name }}</span>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+
+      {% if exhibition_photos %}
+        <div class="expos__gallery" data-lightbox>
+          {% for photo in exhibition_photos %}
+            <figure class="expos__photo" data-reveal data-reveal-delay="{{ loop.index0 % 3 }}">
+              <img src="{{ photo.card }}" data-large="{{ photo.large }}" alt="{{ photo.alt }}" loading="lazy">
+            </figure>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <p class="expos__tagline" data-reveal>{{ 'Al-Baron Stone & Marble — From the Land of Palestine to Global Markets'|t }}</p>
+    </div>
+  </section>
+</article>

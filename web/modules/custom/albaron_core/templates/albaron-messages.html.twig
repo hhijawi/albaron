@@ -1,0 +1,99 @@
+{#
+/**
+ * @file
+ * Inbox for contact-form inquiries.
+ *
+ * Variables: messages[] (id, read, name, email, country, excerpt, message,
+ * fields[], date, ago, reply, whatsapp), unread.
+ */
+#}
+<div class="abm" data-aba-inbox>
+  {% if messages %}
+    <div class="abm__bar">
+      <div class="abl-list__search abm__search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="{{ 'Search…'|t }}" aria-label="{{ 'Search'|t }}" data-abm-search>
+      </div>
+      <span class="abm__count">
+        <b>{{ messages|length }}</b> {{ messages|length == 1 ? 'message'|t : 'messages'|t }}
+        <span class="abm__unread"{{ not unread ? ' hidden' }}><b data-abm-unread>{{ unread }}</b> {{ 'unread'|t }}</span>
+      </span>
+    </div>
+
+    <div class="abm__layout">
+      <ul class="abm__list" role="list">
+        {% for m in messages %}
+          <li>
+            <button type="button" class="abm-item{{ not m.read ? ' is-unread' }}" data-abm-open="{{ m.id }}"
+              data-abm-text="{{ (m.name ~ ' ' ~ m.email ~ ' ' ~ m.country ~ ' ' ~ m.message)|lower }}">
+              <span class="abm-item__avatar" aria-hidden="true">{{ m.name|slice(0, 1)|upper }}</span>
+              <span class="abm-item__main">
+                <span class="abm-item__top">
+                  <span class="abm-item__name">{{ m.name }}</span>
+                  <time class="abm-item__time" title="{{ m.date }}">{{ m.ago }}</time>
+                </span>
+                {% if m.country %}<span class="abm-item__meta">{{ m.country }}</span>{% endif %}
+                <span class="abm-item__excerpt" dir="auto">{{ m.excerpt }}</span>
+              </span>
+              {% if not m.read %}<span class="abm-item__dot" aria-label="{{ 'Unread'|t }}"></span>{% endif %}
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="abl-empty" data-abm-noresults hidden>{{ 'No matches.'|t }}</p>
+
+      <section class="abm__pane" aria-live="polite">
+        <div class="abm__placeholder" data-abm-placeholder>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <p>{{ 'Select a message to read it.'|t }}</p>
+        </div>
+
+        {% for m in messages %}
+          <article class="abm-msg" data-abm-msg="{{ m.id }}" hidden>
+            <header class="abm-msg__head">
+              <button type="button" class="abm-msg__back" data-abm-back aria-label="{{ 'Back'|t }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+              <span class="abm-item__avatar abm-item__avatar--lg" aria-hidden="true">{{ m.name|slice(0, 1)|upper }}</span>
+              <div class="abm-msg__who">
+                <h2>{{ m.name }}</h2>
+                <p>{% if m.email %}<a href="mailto:{{ m.email }}" dir="ltr">{{ m.email }}</a> · {% endif %}<time>{{ m.date }}</time></p>
+              </div>
+            </header>
+
+            <div class="abm-msg__body" dir="auto">{{ m.message|nl2br }}</div>
+
+            {% if m.fields %}
+              <dl class="abm-msg__fields">
+                {% for f in m.fields %}
+                  <div><dt>{{ f.label }}</dt><dd dir="auto">{{ f.value }}</dd></div>
+                {% endfor %}
+              </dl>
+            {% endif %}
+
+            <footer class="abm-msg__actions">
+              {% if m.reply %}
+                <a class="abd-btn abd-btn--gold" href="{{ m.reply }}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></svg>{{ 'Reply by email'|t }}
+                </a>
+              {% endif %}
+              {% if m.whatsapp %}
+                <a class="abd-btn abd-btn--ghost" href="{{ m.whatsapp }}" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>WhatsApp
+                </a>
+              {% endif %}
+              <button type="button" class="abl-act abl-act--danger abm-msg__delete" data-aba-delete="message" data-aba-id="{{ m.id }}" data-aba-name="{{ m.name }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>{{ 'Delete'|t }}
+              </button>
+            </footer>
+          </article>
+        {% endfor %}
+      </section>
+    </div>
+  {% else %}
+    <div class="abl-empty-state abm__empty">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <p>{{ 'No messages yet. Inquiries sent from the contact form on the website will appear here.'|t }}</p>
+    </div>
+  {% endif %}
+</div>

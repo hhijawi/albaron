@@ -15,9 +15,51 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="container container--narrow" style="margin-inline:auto;" data-reveal>
-      {{ content }}
-    </div>
-  </section>
+  {% set body = content|render %}
+  {% if body|striptags|trim %}
+    <section class="section">
+      <div class="container container--narrow" style="margin-inline:auto;" data-reveal>
+        {{ body }}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if certificates %}
+    <section class="cert-hall" aria-labelledby="cert-hall-title">
+      <div class="cert-hall__aura" aria-hidden="true"></div>
+      <div class="cert-hall__dust" aria-hidden="true">
+        {% for i in 1..14 %}<span></span>{% endfor %}
+      </div>
+      <div class="container container--wide">
+        <header class="cert-hall__intro" data-reveal>
+          <span class="cert-hall__crest" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M24 4 40 10v12c0 10.5-6.8 18.6-16 22-9.2-3.4-16-11.5-16-22V10z"/><path d="m16.5 24 5 5 10-11"/></svg>
+          </span>
+          <span class="eyebrow">{{ 'Accredited & Licensed'|t }}</span>
+          <h2 id="cert-hall-title">{{ 'Certified Quality,'|t }} <em>{{ 'Officially Recognised'|t }}</em></h2>
+          <p class="lead">{{ 'Every Al-Baron stone is backed by recognised national and international standards for quality, safety and environmental responsibility.'|t }}</p>
+        </header>
+
+        <div class="cert-hall__grid" data-lightbox>
+          {% for cert in certificates %}
+            <figure class="cert{{ cert.landscape ? ' cert--landscape' }}" style="--i: {{ loop.index0 }}" data-reveal data-reveal-delay="{{ loop.index0 % 3 }}">
+              <button type="button" class="cert__frame" aria-label="{{ 'View certificate'|t }}: {{ cert.alt }}">
+                <span class="cert__mat">
+                  <img src="{{ cert.src }}" data-large="{{ cert.large }}" alt="{{ cert.alt }}" width="{{ cert.width }}" height="{{ cert.height }}" loading="lazy" decoding="async">
+                </span>
+                <span class="cert__sheen" aria-hidden="true"></span>
+                <span class="cert__zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6"/></svg>
+                </span>
+              </button>
+              <figcaption class="cert__caption">
+                <span class="cert__name">{{ cert.alt }}</span>
+                {% if cert.issuer %}<span class="cert__issuer">{{ cert.issuer }}</span>{% endif %}
+              </figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
 </article>

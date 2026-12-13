@@ -52,6 +52,16 @@ foreach ($shared as $id) {
 \Drupal::entityTypeManager()->clearCachedDefinitions();
 \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
 
+// Arabic is the default language: served at "/", English under "/en".
+\Drupal::configFactory()->getEditable('system.site')->set('default_langcode', 'ar')->save();
+\Drupal::configFactory()->getEditable('language.negotiation')
+  ->set('url.prefixes', ['ar' => '', 'en' => 'en'])
+  ->save();
+foreach (['ar' => -10, 'en' => 0] as $langcode => $weight) {
+  \Drupal\language\Entity\ConfigurableLanguage::load($langcode)?->setWeight($weight)->save();
+}
+print "Default language: ar (English under /en)\n";
+
 /**
  * Add or update an Arabic translation on a content entity.
  */

@@ -5,9 +5,9 @@
  * Apply the owner-approved content (from البارون-نموذج-المحتوى-النهائي.docx).
  *
  * - Site slogan.
- * - Main menu reduced to: Home, Products, Projects, News, Contact
- *   (Gallery, Capabilities and Company pages removed from the site).
- * - Products: the owner's 8 stone types (see setup_owner_products.php).
+ * - Main menu reduced to: Home, Company (About Us, Certifications), Products,
+ *   Projects, News, Contact (Gallery and Capabilities removed from the site).
+ * - Products: the 18 catalogue products (see setup_catalog_products.php).
  * - Projects replaced with the owner's real project names (EN + AR).
  * - News replaced with the owner's exhibitions article (EN + AR).
  *
@@ -101,9 +101,20 @@ $keep = [
   'News' => ['uri' => 'internal:/news', 'weight' => -20, 'ar' => 'الأخبار'],
   'Contact' => ['uri' => 'internal:/contact', 'weight' => 0, 'ar' => 'اتصل بنا'],
 ];
+// The install profile's static "Home" (<front>) link duplicates our /home link.
+$menu_link_manager = \Drupal::service('plugin.manager.menu.link');
+if ($menu_link_manager->hasDefinition('standard.front_page')) {
+  $menu_link_manager->updateDefinition('standard.front_page', ['enabled' => FALSE]);
+  print "Disabled menu link: standard.front_page\n";
+}
 $mlc_storage = $etm->getStorage('menu_link_content');
+// Managed by setup_company_pages.php.
+$company_links = ['Company', 'About Us', 'Certifications'];
 foreach ($mlc_storage->loadByProperties(['menu_name' => 'main']) as $link) {
   $title = $link->label();
+  if (in_array($title, $company_links, TRUE)) {
+    continue;
+  }
   if (!isset($keep[$title])) {
     $link->delete();
     print "Removed menu link: $title\n";
@@ -136,11 +147,12 @@ foreach ($keep as $title => $def) {
   $ml->addTranslation('ar', ['title' => $def['ar']])->save();
   print "Created menu link: $title\n";
 }
+require __DIR__ . '/setup_company_pages.php';
 
 // ---------------------------------------------------------------------------
-// 3. Products — owner's stone types; finishes become filter terms.
+// 3. Products — the catalogue's quarry and imported stones.
 // ---------------------------------------------------------------------------
-require __DIR__ . '/setup_owner_products.php';
+require __DIR__ . '/setup_catalog_products.php';
 
 // ---------------------------------------------------------------------------
 // 4. Projects — owner's real project names (names only).
@@ -177,3 +189,6 @@ require __DIR__ . '/setup_owner_project_images.php';
 require __DIR__ . '/setup_owner_news.php';
 
 print "\nOwner content applied.\n";
+
+// Admin-manageable content, Site Manager role and admin styling.
+require __DIR__ . '/setup_admin.php';

@@ -116,7 +116,7 @@ html.js [data-reveal-delay='2'] {
 
 .process__num {
   font-family: var(--font-serif);
-  font-size: 2.4rem;
+  font-size: var(--fs-stat);
   line-height: 1;
   color: var(--gold);
   margin-block-end: 0.8rem;
@@ -300,6 +300,10 @@ a.contact-method:hover {
 .contact-method__value {
   font-size: 1.02rem;
   color: var(--ink);
+}
+
+a.contact-method__value:hover {
+  color: var(--gold);
 }
 
 .contact-map {

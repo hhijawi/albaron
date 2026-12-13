@@ -132,9 +132,9 @@ class HomeController extends ControllerBase {
       ->accessCheck(TRUE)
       ->condition('type', 'project')
       ->condition('status', 1)
-      ->sort('created', 'DESC')
-      ->sort('nid', 'DESC')
-      ->range(0, 3)
+      ->sort('created', 'ASC')
+      ->sort('nid', 'ASC')
+      ->range(0, 4)
       ->execute();
     foreach ($storage->loadMultiple($project_ids) as $project) {
       $project = \Drupal::service('entity.repository')->getTranslationFromContext($project, $lang);
@@ -150,8 +150,11 @@ class HomeController extends ControllerBase {
         'title' => $project->label(),
         'url' => $url->getGeneratedUrl(),
         'summary' => ProductHelper::scalar($project, 'field_summary'),
-        'image' => ProductHelper::images($project, 'product_card')[0] ?? NULL,
+        'image' => ($cover = $project->get('field_images')->entity) && $cover->hasField('field_media_image') ? ProductHelper::fieldImage($cover->get('field_media_image')->first()) : NULL,
       ];
+      if ($projects[array_key_last($projects)]['image']) {
+        $projects[array_key_last($projects)]['image']['src'] = $projects[array_key_last($projects)]['image']['card'];
+      }
       foreach ($project->get('field_images')->referencedEntities() as $media) {
         $cache->addCacheableDependency($media);
         if ($media->hasField('field_media_image') && $media->get('field_media_image')->entity) {

@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Certificates hall — gilded frames floating in a dark, gold-lit gallery.
+   ========================================================================== */
+
+.cert-hall {
+  /* Always the dark "velvet" palette, also in the light theme. */
+  --gold: #c9a24b;
+  --gold-bright: #e6cd86;
+  --gold-line: rgba(201, 162, 75, 0.3);
+  --ink: #f4f1ea;
+  --ink-soft: #cfc9be;
+  --line: rgba(255, 255, 255, 0.08);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4rem, 9vw, 7.5rem) clamp(5rem, 10vw, 8.5rem);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201, 162, 75, 0.18), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 0% 100%, rgba(201, 162, 75, 0.08), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 70%, rgba(201, 162, 75, 0.07), transparent 70%),
+    linear-gradient(180deg, #0a0a0c 0%, #121116 50%, #0a0a0c 100%);
+}
+
+/* Slowly turning golden aura behind the frames. */
+.cert-hall__aura {
+  position: absolute;
+  inset: 15% -25% -10%;
+  z-index: -2;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(201, 162, 75, 0.14) 60deg,
+    transparent 130deg,
+    rgba(230, 205, 134, 0.09) 220deg,
+    transparent 300deg
+  );
+  filter: blur(70px);
+  animation: cert-aura 48s linear infinite;
+}
+
+/* Rising, twinkling gold dust. */
+.cert-hall__dust {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cert-hall__dust span {
+  position: absolute;
+  inset-block-end: -12px;
+  inline-size: 3px;
+  block-size: 3px;
+  border-radius: 50%;
+  background: #f6e3a8;
+  box-shadow: 0 0 8px 2px rgba(230, 205, 134, 0.55);
+  opacity: 0;
+  animation: cert-dust 16s linear infinite;
+}
+
+.cert-hall__dust span:nth-child(1) { inset-inline-start: 4%; animation-delay: 0s; }
+.cert-hall__dust span:nth-child(2) { inset-inline-start: 11%; animation-delay: -9s; animation-duration: 19s; }
+.cert-hall__dust span:nth-child(3) { inset-inline-start: 18%; animation-delay: -4s; inline-size: 2px; block-size: 2px; }
+.cert-hall__dust span:nth-child(4) { inset-inline-start: 26%; animation-delay: -12s; animation-duration: 21s; }
+.cert-hall__dust span:nth-child(5) { inset-inline-start: 33%; animation-delay: -2s; inline-size: 4px; block-size: 4px; }
+.cert-hall__dust span:nth-child(6) { inset-inline-start: 41%; animation-delay: -14s; animation-duration: 18s; }
+.cert-hall__dust span:nth-child(7) { inset-inline-start: 49%; animation-delay: -7s; inline-size: 2px; block-size: 2px; }
+.cert-hall__dust span:nth-child(8) { inset-inline-start: 56%; animation-delay: -11s; animation-duration: 20s; }
+.cert-hall__dust span:nth-child(9) { inset-inline-start: 63%; animation-delay: -5s; }
+.cert-hall__dust span:nth-child(10) { inset-inline-start: 71%; animation-delay: -15s; inline-size: 4px; block-size: 4px; animation-duration: 22s; }
+.cert-hall__dust span:nth-child(11) { inset-inline-start: 78%; animation-delay: -3s; inline-size: 2px; block-size: 2px; }
+.cert-hall__dust span:nth-child(12) { inset-inline-start: 85%; animation-delay: -10s; animation-duration: 17s; }
+.cert-hall__dust span:nth-child(13) { inset-inline-start: 92%; animation-delay: -6s; }
+.cert-hall__dust span:nth-child(14) { inset-inline-start: 97%; animation-delay: -13s; animation-duration: 20s; }
+
+/* Intro */
+.cert-hall__intro {
+  max-inline-size: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cert-hall__intro .eyebrow {
+  justify-content: center;
+}
+
+.cert-hall__intro h2 {
+  margin-block: 0.8rem 1rem;
+  color: var(--ink);
+}
+
+.cert-hall__intro h2 em {
+  color: var(--gold-bright);
+  background: linear-gradient(100deg, #a6812f, #f6e3a8 45%, #c9a24b 70%, #f6e3a8);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: cert-shimmer 6s ease-in-out infinite;
+}
+
+.cert-hall__intro .lead {
+  color: var(--ink-soft);
+}
+
+.cert-hall__crest {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 76px;
+  block-size: 76px;
+  margin-block-end: 1.2rem;
+  border-radius: 50%;
+  color: #f6e3a8;
+  background: radial-gradient(circle at 35% 30%, rgba(246, 227, 168, 0.22), rgba(201, 162, 75, 0.06) 70%);
+  border: 1px solid rgba(230, 205, 134, 0.45);
+  box-shadow: 0 0 40px -6px rgba(230, 205, 134, 0.45), inset 0 0 18px rgba(230, 205, 134, 0.2);
+}
+
+.cert-hall__crest::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px dashed rgba(230, 205, 134, 0.35);
+  animation: cert-aura 30s linear infinite;
+}
+
+.cert-hall__crest svg {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+/* Grid of frames */
+.cert-hall__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.8rem, 4vw, 3.5rem);
+  margin-block-start: clamp(3rem, 6vw, 4.5rem);
+  perspective: 1400px;
+}
+
+@media (max-width: 960px) {
+  .cert-hall__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cert-hall__grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 420px;
+    margin-inline: auto;
+  }
+}
+
+.cert {
+  position: relative;
+  margin: 0;
+}
+
+/* Name + issuing body, engraved-plaque style under each frame. */
+.cert__caption {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: 2.9rem;
+  text-align: center;
+}
+
+.cert__name {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cert__issuer {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html[dir='rtl'] .cert__issuer {
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+
+/* Soft floor shadow that makes each frame hover above the ground. */
+.cert::after {
+  content: '';
+  position: absolute;
+  inset-inline: 14%;
+  inset-block-end: -34px;
+  block-size: 22px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75), transparent 70%);
+  filter: blur(4px);
+  animation: cert-float-shadow 7s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+
+/* The gilded frame */
+.cert__frame {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --lift: 0px;
+
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  padding: clamp(9px, 1.1vw, 13px);
+  border: 0;
+  border-radius: 5px;
+  color: inherit;
+  cursor: zoom-in;
+  background: linear-gradient(
+    135deg,
+    #6a4f18 0%,
+    #e9cf86 16%,
+    #a8832f 32%,
+    #f7e7b4 50%,
+    #9a7429 66%,
+    #e6c877 84%,
+    #6a4f18 100%
+  );
+  background-size: 220% 220%;
+  background-position: 0% 0%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 225, 0.6),
+    inset 0 -1px 0 rgba(40, 26, 4, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 34px 60px -28px rgba(0, 0, 0, 0.95);
+  transform: translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.6s var(--ease),
+    background-position 1.4s var(--ease);
+  animation: cert-float 7s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+
+/* Fine inner bead line of the frame. */
+.cert__frame::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 3px;
+  border: 1px solid rgba(58, 38, 6, 0.6);
+  box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.35);
+  pointer-events: none;
+}
+
+/* Jewelled corners. */
+.cert__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --jewel: radial-gradient(circle, #fff6d6 0 1.5px, #e6c877 2.5px, rgba(106, 79, 24, 0.9) 3.5px, transparent 4.5px);
+  background:
+    var(--jewel) 0 0 / 14px 14px no-repeat,
+    var(--jewel) 100% 0 / 14px 14px no-repeat,
+    var(--jewel) 0 100% / 14px 14px no-repeat,
+    var(--jewel) 100% 100% / 14px 14px no-repeat;
+}
+
+/* Ivory mat around the certificate. */
+.cert__mat {
+  display: block;
+  padding: clamp(10px, 1.5vw, 18px);
+  background: linear-gradient(160deg, #fbf8ef, #efe7d3);
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 90, 30, 0.35),
+    inset 0 8px 18px -6px rgba(0, 0, 0, 0.35);
+}
+
+.cert__mat img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  box-shadow: 0 2px 10px rgba(40, 30, 10, 0.25);
+}
+
+/* Moving light reflection (follows the pointer) + diagonal sweep. */
+.cert__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 246, 220, 0.38), transparent 45%);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.4s ease;
+}
+
+.cert__sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 250, 232, 0.55) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 160% 0;
+}
+
+/* Magnifier badge */
+.cert__zoom {
+  position: absolute;
+  inset-block-end: clamp(18px, 2vw, 26px);
+  inset-inline-end: clamp(18px, 2vw, 26px);
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  color: #1c1406;
+  background: linear-gradient(135deg, #f7e7b4, #c9a24b 55%, #8f6c24);
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.35s ease, transform 0.45s var(--ease);
+}
+
+.cert__zoom svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+.cert__frame:hover,
+.cert__frame:focus-visible {
+  --lift: -10px;
+  background-position: 100% 100%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 225, 0.6),
+    inset 0 -1px 0 rgba(40, 26, 4, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 0 46px -6px rgba(230, 205, 134, 0.55),
+    0 46px 80px -28px rgba(0, 0, 0, 1);
+}
+
+.cert__frame:hover .cert__sheen,
+.cert__frame:focus-visible .cert__sheen {
+  opacity: 1;
+}
+
+.cert__frame:hover .cert__sheen::after,
+.cert__frame:focus-visible .cert__sheen::after {
+  animation: cert-sweep 1.2s var(--ease) forwards;
+}
+
+.cert__frame:hover .cert__zoom,
+.cert__frame:focus-visible .cert__zoom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cert__frame:focus-visible {
+  outline: 2px solid #f6e3a8;
+  outline-offset: 8px;
+}
+
+/* Keyframes */
+@keyframes cert-aura {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes cert-dust {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  10% { opacity: 0.95; }
+  50% { transform: translate3d(18px, -60vh, 0) scale(1); }
+  85% { opacity: 0.5; }
+  100% { transform: translate3d(-12px, -125vh, 0) scale(0.7); opacity: 0; }
+}
+
+@keyframes cert-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@keyframes cert-float-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.88); opacity: 0.7; }
+}
+
+@keyframes cert-sweep {
+  from { background-position: 160% 0; }
+  to { background-position: -60% 0; }
+}
+
+@keyframes cert-shimmer {
+  0%, 100% { background-position: 0% 0; }
+  50% { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-hall__aura,
+  .cert-hall__crest::after,
+  .cert-hall__intro h2 em,
+  .cert,
+  .cert::after,
+  .cert__frame,
+  .cert__frame:hover .cert__sheen::after {
+    animation: none;
+  }
+
+  .cert-hall__dust {
+    display: none;
+  }
+
+  .cert__frame {
+    transition: box-shadow 0.3s ease;
+    --rx: 0deg !important;
+    --ry: 0deg !important;
+    --lift: 0px !important;
+  }
+}

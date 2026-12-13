@@ -1,0 +1,6 @@
+dashboard:
+  version: 1.0.0
+  css:
+    theme:
+      'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap': { type: external, minified: true }
+      css/dashboard.css: {}

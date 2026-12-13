@@ -1,70 +1,142 @@
 {#
 /**
  * @file
- * Al-Baron — product detail.
+ * Al-Baron — product page, laid out like the product's catalogue page:
+ * stone texture on top, dark band with project reference / finishes,
+ * "where it works", description, the product name and the test results.
  *
- * Custom presentation using the `albaron` variable plus `content` for
- * body / technical data. Empty specs are never shown as placeholders.
+ * Images come from images/products/<slug>/ (see the README there).
  */
 #}
-<article{{ attributes.addClass('product-node') }}>
+{% set c = albaron %}
+{% set use_labels = {
+  floors: ['Floors', 'الأرضيات'],
+  wall_cladding: ['Wall cladding', 'تلبيس الجدران'],
+  stairs: ['Stairs', 'الدرج'],
+  kitchen_top: ['Kitchen top', 'أسطح المطبخ'],
+} %}
+{% set spec_rows = [
+  ['water', 'Water absorption (%)'|t],
+  ['gravity', 'Specific Gravity'|t],
+  ['comp_dry', 'Compressive strength (Dry), MPa'|t],
+  ['comp_wet', 'Compressive strength (Wet), MPa'|t],
+  ['flexural', 'Flexural Strength (MPa)'|t],
+  ['groove', 'Groove Length (mm)'|t],
+] %}
 
-  <section class="section">
+{% set uses_block %}
+  {% if c.uses %}
+    <div class="sheet__block">
+      <h2 class="sheet__label">{{ 'Where it works'|t }}</h2>
+      <ul class="sheet__uses">
+        {% for use in c.uses %}
+          <li>
+            <span class="sheet__use-icon">{% include '@albaron/includes/use-icon.html.twig' with { use: use } only %}</span>
+            <span><strong>{{ use_labels[use][0] }}</strong><small lang="ar" dir="rtl">{{ use_labels[use][1] }}</small></span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% endset %}
+
+{% set cut_block %}
+  {% if c.cut_to_size %}
+    <p class="sheet__cut">
+      <span class="sheet__use-icon">{% include '@albaron/includes/use-icon.html.twig' with { use: 'cut' } only %}</span>
+      {{ 'Cut to size'|t }}
+    </p>
+  {% endif %}
+{% endset %}
+
+<article{{ attributes.addClass('sheet', 'sheet--' ~ c.origin) }}>
+  <div class="sheet__stone" data-lightbox>
+    {% if c.stone %}
+      <img src="{{ c.stone.src }}" alt="{{ label|render|striptags|trim }}" {% if c.stone.width %}width="{{ c.stone.width }}" height="{{ c.stone.height }}"{% endif %} fetchpriority="high">
+    {% else %}
+      <span class="sheet__stone-placeholder" aria-hidden="true">{{ label }}</span>
+    {% endif %}
+  </div>
+
+  <div class="sheet__band">
     <div class="container container--wide">
-      <div class="product-hero">
+      <div class="sheet__grid">
+        {# Column 1: project reference (quarry) or finishes / uses (imported). #}
+        <div class="sheet__col">
+          {% if c.origin == 'quarry' %}
+            <div class="sheet__block">
+              {% if c.project %}
+                <h2 class="sheet__heading">{{ 'Project reference'|t }}</h2>
+                <figure class="sheet__project" data-lightbox>
+                  <img src="{{ c.project.src }}" alt="{{ 'Project reference'|t }} — {{ label|render|striptags|trim }}" {% if c.project.width %}width="{{ c.project.width }}" height="{{ c.project.height }}"{% endif %} loading="lazy">
+                </figure>
+              {% endif %}
+              {{ cut_block }}
+            </div>
+          {% elseif c.finishes %}
+            <div class="sheet__block">
+              <div class="sheet__heading-row">
+                <h2 class="sheet__heading">{{ 'Finishes'|t }}</h2>
+                {{ cut_block }}
+              </div>
+              <ul class="sheet__finishes" data-lightbox>
+                {% for finish in c.finishes %}
+                  <li>
+                    <span class="sheet__finish-name">{{ finish.label }}</span>
+                    {% if finish.image %}
+                      <img src="{{ finish.image.src }}" alt="{{ finish.label }}" loading="lazy">
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% else %}
+            {{ uses_block }}
+            {{ cut_block }}
+          {% endif %}
+        </div>
 
-        {# Gallery #}
-        <div class="product-gallery" data-reveal>
-          <div class="product-gallery__main">
-            {% if albaron.images.0 %}
-              <img src="{{ albaron.images.0.large }}" data-large="{{ albaron.images.0.large }}" alt="{{ albaron.images.0.alt }}" fetchpriority="high">
-            {% endif %}
-          </div>
-          {% if albaron.images|length > 1 %}
-            <div class="product-gallery__thumbs">
-              {% for img in albaron.images %}
-                <img src="{{ img.src }}" data-large="{{ img.large }}" alt="{{ img.alt }}" loading="lazy">
-              {% endfor %}
+        {# Column 2: uses (quarry) or bilingual description (imported). #}
+        <div class="sheet__col">
+          {% if c.origin == 'quarry' %}
+            {{ uses_block }}
+          {% else %}
+            <div class="sheet__description">
+              {% if c.description_en %}<p lang="en" dir="ltr" class="sheet__desc-en">{{ c.description_en }}</p>{% endif %}
+              {% if c.description_ar %}<p lang="ar" dir="rtl" class="sheet__desc-ar">{{ c.description_ar }}</p>{% endif %}
             </div>
           {% endif %}
         </div>
 
-        {# Details #}
-        <div class="product-detail" data-reveal data-reveal-delay="1">
-          {% if albaron.family %}<span class="badge">{{ albaron.family }}</span>{% endif %}
-          <h1 style="margin-top:1rem;">{{ label }}</h1>
-          {% if albaron.code %}<div class="card__meta">{{ 'Product code'|t }}: <strong>{{ albaron.code }}</strong></div>{% endif %}
-          {% if albaron.summary %}<p class="lead" style="margin-top:1.2rem;">{{ albaron.summary }}</p>{% endif %}
-
-          <table class="spec-table">
-            {% if albaron.family %}<tr><th>{{ 'Material'|t }}</th><td>{{ albaron.family }}</td></tr>{% endif %}
-            {% if albaron.colors %}<tr><th>{{ 'Color'|t }}</th><td>{{ albaron.colors|join(', ') }}</td></tr>{% endif %}
-            {% if albaron.finishes %}<tr><th>{{ 'Finishes'|t }}</th><td>{{ albaron.finishes|join(', ') }}</td></tr>{% endif %}
-            {% if albaron.dimensions %}<tr><th>{{ 'Available dimensions'|t }}</th><td>{{ albaron.dimensions }}</td></tr>{% endif %}
-            {% if albaron.thickness %}<tr><th>{{ 'Thickness'|t }}</th><td>{{ albaron.thickness }}</td></tr>{% endif %}
-            {% if albaron.applications %}<tr><th>{{ 'Applications'|t }}</th><td>{{ albaron.applications|join(', ') }}</td></tr>{% endif %}
-            {% if albaron.packaging %}<tr><th>{{ 'Packaging & supply'|t }}</th><td>{{ albaron.packaging }}</td></tr>{% endif %}
+        {# Column 3: product name + specification table. #}
+        <div class="sheet__col sheet__col--specs">
+          <h1 class="sheet__name">{{ label }}</h1>
+          <table class="sheet__table">
+            <thead>
+              <tr><th scope="col">{{ 'Specification'|t }}</th><th scope="col">{{ 'Result'|t }}</th></tr>
+            </thead>
+            <tbody>
+              {% for row in spec_rows %}
+                <tr><th scope="row">{{ row[1] }}</th><td dir="ltr">{{ c.specs[row[0]] ?: '—' }}</td></tr>
+              {% endfor %}
+            </tbody>
           </table>
-
-          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
-            <a href="{{ path('albaron_core.contact') }}?product={{ node.label|url_encode }}" class="btn btn--primary">{{ 'Enquire About This Stone'|t }}</a>
-            <a href="https://wa.me/972566777776" class="btn btn--ghost" target="_blank" rel="noopener">{{ 'WhatsApp'|t }}</a>
-          </div>
         </div>
-
       </div>
 
-      {# Long description / technical data #}
-      {% if content.body|render|striptags|trim or content.field_technical_data|render|striptags|trim %}
-        <div class="container--narrow" style="margin-top:3.5rem;margin-inline:0;">
-          {{ content.body }}
-          {% if content.field_technical_data|render|striptags|trim %}
-            <h3 style="margin-top:2rem;">{{ 'Technical Data'|t }}</h3>
-            {{ content.field_technical_data }}
-          {% endif %}
-        </div>
-      {% endif %}
+      <footer class="sheet__footer">
+        <span>ALBARON STONE</span>
+      </footer>
     </div>
-  </section>
+  </div>
 
+  <div class="sheet__actions">
+    <div class="container container--wide">
+      <a href="{{ path('albaron_core.products') }}" class="sheet__back"><span aria-hidden="true">←</span> {{ 'All products'|t }}</a>
+      <div class="sheet__cta">
+        <a href="{{ path('albaron_core.contact') }}?product={{ node.label|url_encode }}" class="btn btn--primary">{{ 'Enquire About This Stone'|t }}</a>
+        <a href="https://wa.me/972599999313" class="btn btn--ghost" target="_blank" rel="noopener">{{ 'WhatsApp'|t }}</a>
+      </div>
+    </div>
+  </div>
 </article>

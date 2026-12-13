@@ -1,0 +1,649 @@
+/* ==========================================================================
+   About Us — Chairman's message, the factory, participating exhibitions.
+   ========================================================================== */
+
+/* ---------- Chairman's message ---------- */
+.chairman {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4rem, 9vw, 7rem);
+  background:
+    radial-gradient(ellipse 50% 60% at 15% 50%, var(--gold-soft), transparent 70%),
+    linear-gradient(180deg, var(--bg), var(--bg-1));
+}
+
+.chairman__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.chairman__portrait {
+  position: relative;
+  margin: 0;
+  max-inline-size: 440px;
+  justify-self: center;
+  inline-size: 100%;
+}
+
+/* Offset gold hairline echoing the arch. */
+.chairman__portrait::before {
+  content: '';
+  position: absolute;
+  inset: -14px 14px 14px -14px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px 999px 8px 8px;
+  pointer-events: none;
+}
+
+[dir='rtl'] .chairman__portrait::before {
+  inset: -14px -14px 14px 14px;
+}
+
+.chairman__arch {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border-radius: 999px 999px 8px 8px;
+  background: linear-gradient(180deg, #f7f4ee, #ece6da);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow);
+}
+
+.chairman__arch img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* "Since 1985" seal */
+.chairman__seal {
+  position: absolute;
+  inset-block-end: 8%;
+  inset-inline-end: -28px;
+  display: grid;
+  place-content: center;
+  inline-size: 112px;
+  block-size: 112px;
+  border-radius: 50%;
+  text-align: center;
+  color: #1c1406;
+  background: radial-gradient(circle at 35% 30%, #f7e7b4, #c9a24b 60%, #8f6c24);
+  box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.chairman__seal::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px dashed rgba(40, 26, 4, 0.45);
+  animation: about-spin 40s linear infinite;
+}
+
+.chairman__seal-year {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chairman__seal-label {
+  margin-block-start: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.chairman__body {
+  position: relative;
+}
+
+/* Oversized decorative quotation mark. */
+.chairman__body::before {
+  content: '\201C';
+  position: absolute;
+  inset-block-start: -3.2rem;
+  inset-inline-start: -1.2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(8rem, 14vw, 12rem);
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+[dir='rtl'] .chairman__body::before {
+  transform: scaleX(-1);
+}
+
+.chairman__body h2 {
+  margin-block: 0.8rem 1.6rem;
+}
+
+.chairman__body h2 em {
+  display: block;
+  color: var(--gold);
+}
+
+.chairman__text p:not(.lead) {
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+
+.chairman__sign {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1.4rem;
+  border-block-start: 1px solid var(--line);
+  position: relative;
+}
+
+.chairman__sign::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  inline-size: 72px;
+  block-size: 2px;
+  background: var(--gold);
+}
+
+.chairman__name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chairman__role {
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+html[lang='ar'] .chairman__role,
+html[lang='ar'] .chairman__seal-label {
+  letter-spacing: 0;
+}
+
+@media (max-width: 900px) {
+  .chairman__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chairman__portrait {
+    max-inline-size: 340px;
+  }
+
+  .chairman__seal {
+    inset-inline-end: -12px;
+    inline-size: 96px;
+    block-size: 96px;
+  }
+}
+
+/* ---------- The factory ---------- */
+.factory__head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  margin-block-end: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.factory__text p:not(.lead) {
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+
+.factory__mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.25rem);
+  block-size: clamp(420px, 46vw, 640px);
+}
+
+.factory__shot {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.factory__shot--main {
+  grid-row: span 2;
+}
+
+.factory__shot img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.factory__shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.35));
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0);
+  transition: box-shadow 0.5s var(--ease);
+}
+
+.factory__shot:hover img {
+  transform: scale(1.05);
+}
+
+.factory__shot:hover::after {
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+
+/* Clean energy */
+.eco {
+  border-block-start: 1px solid var(--line);
+}
+
+.eco__head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: end;
+  margin-block-end: clamp(2rem, 4vw, 3rem);
+}
+
+.eco__head h2 {
+  margin-block-end: 0;
+}
+
+.eco__text {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.eco__mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.4vw, 1.1rem);
+  block-size: clamp(320px, 34vw, 470px);
+}
+
+.eco__shot {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gold-line);
+  box-shadow: var(--shadow);
+}
+
+.eco__shot--main {
+  grid-row: span 2;
+}
+
+.eco__shot img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.eco__shot:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 860px) {
+  .eco__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eco__mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    block-size: auto;
+  }
+
+  .eco__shot {
+    aspect-ratio: 4 / 3;
+  }
+
+  .eco__shot--main {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+}
+
+.factory__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.factory__stats .stat {
+  padding: 0.5rem 1rem;
+}
+
+.factory__stats .stat + .stat {
+  border-inline-start: 1px solid var(--gold-line);
+}
+
+@media (max-width: 900px) {
+  .factory__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .factory__mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    block-size: auto;
+  }
+
+  .factory__shot--main {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .factory__shot img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .factory__shot--main img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 560px) {
+  .factory__stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .factory__stats .stat + .stat {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--gold-line);
+    padding-block-start: 1.4rem;
+  }
+}
+
+/* ---------- Participating exhibitions ---------- */
+.expos .section-head {
+  max-inline-size: 820px;
+}
+
+.expos__subhead {
+  margin-block: 0 1.6rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+html[lang='ar'] .expos__subhead {
+  letter-spacing: 0;
+  font-size: 1rem;
+}
+
+/* A gold "route" connecting the exhibition stops. */
+.expos__route {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expos__route::before {
+  content: '';
+  position: absolute;
+  inset-inline: 6%;
+  inset-block-start: 22px;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 12%, var(--gold) 88%, transparent);
+  opacity: 0.55;
+}
+
+.expos__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  block-size: 100%;
+  padding: 3.2rem 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-2);
+  color: var(--ink);
+  transition: transform var(--speed) var(--ease), border-color var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+
+.expos__card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-line);
+  box-shadow: var(--shadow-gold);
+}
+
+.expos__pin {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 1.25rem;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-bright) 0 3px, var(--gold) 4px, transparent 5px);
+  box-shadow: 0 0 0 4px var(--bg-2), 0 0 0 5px var(--gold-line), 0 0 18px var(--gold);
+}
+
+.expos__place {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+html[lang='ar'] .expos__place {
+  letter-spacing: 0;
+  font-size: 0.85rem;
+}
+
+.expos__name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.expos__gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.25rem);
+  margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.expos__photo {
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+}
+
+.expos__photo img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+
+.expos__photo:hover img {
+  transform: scale(1.06);
+}
+
+.expos__tagline {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+  max-inline-size: 900px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-style: italic;
+  color: var(--gold);
+}
+
+.expos__tagline::before,
+.expos__tagline::after {
+  content: '';
+  flex: 1;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line));
+}
+
+.expos__tagline::after {
+  background: linear-gradient(90deg, var(--gold-line), transparent);
+}
+
+html[lang='ar'] .expos__tagline {
+  font-style: normal;
+}
+
+@media (max-width: 1100px) {
+  .expos__route {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .expos__route::before {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .expos__route {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .expos__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expos__tagline::before,
+  .expos__tagline::after {
+    display: none;
+  }
+}
+
+@keyframes about-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chairman__seal::after {
+    animation: none;
+  }
+
+  .factory__shot img,
+  .expos__photo img,
+  .expos__card {
+    transition: none;
+  }
+}
+
+/* ---------- Our quarries ---------- */
+.quarries__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.quarries__text {
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+
+.quarries__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin-block-start: 1.8rem;
+}
+
+.quarries__stats .stat {
+  text-align: start;
+}
+
+.quarries__quote {
+  position: relative;
+  margin: 0;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse at top, var(--gold-soft), transparent 70%);
+}
+
+.quarries__quote::before {
+  content: '\201C';
+  position: absolute;
+  inset-block-start: -2.6rem;
+  inset-inline-start: 1rem;
+  font-family: var(--font-serif);
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.quarries__quote p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-quote);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+html[lang='ar'] .quarries__quote p {
+  font-style: normal;
+}
+
+.quarries__photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.25rem);
+  margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.quarries__photos img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .quarries__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .quarries__photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

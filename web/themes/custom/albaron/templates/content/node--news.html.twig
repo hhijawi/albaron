@@ -13,7 +13,6 @@
     <div class="container container--narrow" style="margin-inline:auto;">
       <span class="eyebrow">{{ 'News'|t }}</span>
       <h1>{{ label }}</h1>
-      {% if albaron.date %}<div class="article-meta">{{ albaron.date }}</div>{% endif %}
     </div>
   </section>
 
@@ -28,6 +27,16 @@
       {% if albaron.summary %}<p class="lead">{{ albaron.summary }}</p>{% endif %}
 
       <div class="article-body">{{ content.body }}</div>
+
+      {% if albaron.images|length > 1 %}
+        <div class="article-gallery" data-lightbox>
+          {% for image in albaron.images|slice(1) %}
+            <figure class="article-gallery__item">
+              <img src="{{ image.large }}" alt="{{ image.alt }}" loading="lazy" decoding="async">
+            </figure>
+          {% endfor %}
+        </div>
+      {% endif %}
 
       <p style="margin-top:2.5rem;">
         <a href="{{ path('albaron_core.news') }}" class="btn btn--ghost btn--sm">&larr; {{ 'Back to News'|t }}</a>

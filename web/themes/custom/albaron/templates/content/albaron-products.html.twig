@@ -1,8 +1,8 @@
 {#
 /**
  * @file
- * Al-Baron products page shell. Filters + results live in `inner`,
- * which is swapped via AJAX on filter changes.
+ * Al-Baron products page: the catalogue's quarry products, imported products
+ * (with the catalogue's "Beyond our quarries" intro) and the finishes.
  */
 #}
 <section class="page-banner">
@@ -12,15 +12,116 @@
   <div class="container container--wide">
     <span class="eyebrow">{{ 'The Collection'|t }}</span>
     <h1>{{ 'Stone & Marble Products'|t }}</h1>
-    <p class="lead" style="max-width:56ch;">{{ 'Browse our export range of natural Palestinian stone and marble. Filter by material, colour, finish and application to find the right surface for your project.'|t }}</p>
+    <p class="lead" style="max-width:56ch;">{{ 'Natural stone from our own quarries in Palestine, alongside selected stones imported from trusted sources around the world.'|t }}</p>
   </div>
 </section>
 
-<section class="section">
+{% set tabs = [] %}
+{% if quarry %}{% set tabs = tabs|merge([{ id: 'quarry-products', label: 'Our Quarry Products'|t, count: quarry|length, image: (quarry|first).image }]) %}{% endif %}
+{% if imported %}{% set tabs = tabs|merge([{ id: 'imported-products', label: 'Imported Products'|t, count: imported|length, image: (imported|first).image }]) %}{% endif %}
+{% if cladding %}{% set tabs = tabs|merge([{ id: 'exterior-cladding', label: 'Exterior Cladding Stones'|t, count: cladding|length, image: (cladding|first).photos|first }]) %}{% endif %}
+{% set tabs = tabs|merge([{ id: 'finishes', label: 'Finishes'|t, count: finishes|length, image: (finishes|first).image }]) %}
+
+<nav class="cat-tabs" aria-label="{{ 'Product categories'|t }}" data-cat-tabs>
   <div class="container container--wide">
-    <div id="products-app" data-products-app>
-      {{ inner }}
+    <div class="cat-tabs__track">
+      {% for tab in tabs %}
+        <a href="#{{ tab.id }}" class="cat-tabs__tab{{ loop.first ? ' is-active' }}" style="--i: {{ loop.index0 }}"{% if loop.first %} aria-current="true"{% endif %}>
+          <span class="cat-tabs__swatch" aria-hidden="true">{% if tab.image %}<img src="{{ tab.image.src }}" alt="" loading="lazy">{% endif %}</span>
+          <span class="cat-tabs__label">{{ tab.label }}</span>
+          <span class="cat-tabs__count">{{ tab.count }}</span>
+        </a>
+      {% endfor %}
+      <span class="cat-tabs__indicator" aria-hidden="true"></span>
+    </div>
+  </div>
+</nav>
+
+{% if quarry %}
+<section class="section catalog-section" id="quarry-products" aria-labelledby="quarry-title">
+  <div class="container container--wide">
+    <header class="catalog-head" data-reveal>
+      <span class="eyebrow">ALBARON STONE</span>
+      <h2 id="quarry-title">{{ 'Our Quarry Products'|t }}</h2>
+      <span class="catalog-head__count">{{ quarry|length }}</span>
+    </header>
+    <div class="pcard-grid">
+      {% for p in quarry %}
+        {% include '@albaron/includes/product-card.html.twig' with { p: p, delay: loop.index0 % 4 } only %}
+      {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
+{% if imported %}
+<section class="section section--panel catalog-section" id="imported-products" aria-labelledby="imported-title">
+  <div class="container container--wide">
+    <div class="catalog-intro" data-reveal>
+      <div>
+        <span class="eyebrow">{{ 'Beyond Our Quarries'|t }}</span>
+        <h2 id="imported-title">{{ 'Imported Products'|t }}</h2>
+        <p class="catalog-intro__tagline">{{ 'Quality stone, sourced worldwide.'|t }}</p>
+      </div>
+      <div>
+        <p class="lead">{{ 'Alongside our own quarry stones, Al-Baron brings selected natural stones from trusted sources abroad, giving clients a wider range of colours, textures and performance for every project.'|t }}</p>
+        <p class="catalog-intro__list">{% for p in imported %}{{ p.title }}{% if not loop.last %} <span aria-hidden="true">•</span> {% endif %}{% endfor %}</p>
+      </div>
+    </div>
+    <div class="pcard-grid">
+      {% for p in imported %}
+        {% include '@albaron/includes/product-card.html.twig' with { p: p, delay: loop.index0 % 4 } only %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if cladding %}
+<section class="section cladding" id="exterior-cladding" aria-labelledby="cladding-title">
+  <div class="container container--wide">
+    <header class="catalog-head" data-reveal>
+      <span class="eyebrow">{{ 'Albaron Signature Collection'|t }}</span>
+      <h2 id="cladding-title">{{ 'Exterior Cladding Stones'|t }}</h2>
+      <p class="catalog-head__lead">{{ 'Natural stone built to last: facades, boundary walls, gates and garden features.'|t }}</p>
+    </header>
+    <div class="cladding__grid">
+      {% for style in cladding %}
+        <article class="cladding__style" data-reveal data-reveal-delay="{{ loop.index0 % 2 }}">
+          <div class="cladding__photos{{ style.photos|length > 1 ? ' cladding__photos--multi' }}" data-lightbox>
+            {% for photo in style.photos %}
+              <figure class="cladding__photo">
+                <img src="{{ photo.src }}" alt="{{ style.name }}" loading="lazy">
+              </figure>
+            {% else %}
+              <span class="pcard__placeholder" aria-hidden="true">{{ style.name }}</span>
+            {% endfor %}
+          </div>
+          <h3 class="cladding__name">{{ style.name }}</h3>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="catalog-finishes" id="finishes" aria-labelledby="finishes-title">
+  <div class="container container--wide">
+    <header class="catalog-finishes__head" data-reveal>
+      <h2 id="finishes-title">{{ 'Finishes'|t }}</h2>
+    </header>
+    <ul class="catalog-finishes__grid" data-lightbox>
+      {% for finish in finishes %}
+        <li data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
+          <span class="catalog-finishes__name">{{ finish.label }}</span>
+          <span class="catalog-finishes__swatch">
+            {% if finish.image %}
+              <img src="{{ finish.image.src }}" alt="{{ finish.label }}" loading="lazy">
+            {% endif %}
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="catalog-finishes__brand">ALBARON STONE</p>
+  </div>
+</section>

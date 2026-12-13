@@ -26,7 +26,6 @@
               <span class="card__media-overlay"><span class="card__view">{{ 'Read more'|t }} &rarr;</span></span>
             </a>
             <div class="card__body">
-              {% if item.date %}<span class="card__date">{{ item.date }}</span>{% endif %}
               <h3 class="card__title" style="margin-top:.6rem;"><a href="{{ item.url }}">{{ item.title }}</a></h3>
               {% if item.summary %}<p class="card__excerpt">{{ item.summary }}</p>{% endif %}
               <a href="{{ item.url }}" class="card__link">{{ 'Read more'|t }} &rarr;</a>
